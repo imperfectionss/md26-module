@@ -14,5 +14,11 @@ Thumbs.db
 desktop.ini
 .DS_Store
 
+# La memoire de l'agent sur le canal (TP6), et le point de reprise du TP8 :
+# des bases locales, qui se refont.
+memoire/
+reprise.sqlite
+mesures/reprise.sqlite
+
 # Le dossier hors_ligne/ n'est pas ici : vos captures s'y commitent, et
 # l'integration continue du TP1 les rejoue.

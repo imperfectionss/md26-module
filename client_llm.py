@@ -26,7 +26,8 @@ c'est ce que ce client utilise.
     LLM_NOM_COURT_PRIX_CACHE=0.05       tokens d'entree lus dans le cache
     LLM_NOM_COURT_MAX_TOKENS=2048       facultatif : plafond de la reponse
     LLM_NOM_COURT_OPTIONS={"cle": 1}    facultatif : champs JSON ajoutes a
-                                        chaque requete de ce fournisseur
+                                        chaque requete de ce fournisseur ;
+                                        une valeur null retire le champ
     LLM_NOM_COURT_DELAI=300             facultatif : secondes d'attente d'une
                                         reponse, 120 par defaut
 
@@ -34,7 +35,10 @@ MAX_TOKENS compte chez Groq : sa limite par minute additionne le prompt et le
 plafond de reponse demande, et une requete sans plafond peut etre refusee.
 OPTIONS sert aux reglages propres a un fournisseur, par exemple
 {"thinking": {"type": "disabled"}} chez Z.ai, ou le raisonnement de GLM est
-actif par defaut et ralentit chaque appel. DELAI sert a un modele lent : le
+actif par defaut et ralentit chaque appel. Une valeur null retire un champ :
+{"temperature": null} chez Google, dont les modeles Gemini recents ignorent la
+temperature, et dont les suivants refuseront la requete qui l'envoie
+(annexe C, §7). DELAI sert a un modele lent : le
 serveur ne dit rien tant que la reponse n'est pas prete, et au-dela du delai
 l'appel echoue.
 
@@ -398,8 +402,10 @@ class Client:
         if f.max_tokens:
             charge["max_tokens"] = f.max_tokens
         # Les reglages du fournisseur, puis ceux de l'appel, qui l'emportent.
+        # Une valeur null retire le champ (OPTIONS, en tete de ce fichier).
         charge.update(f.options)
         charge.update(extra)
+        charge = {k: v for k, v in charge.items() if v is not None}
         if outils:
             charge["tools"] = outils
 
