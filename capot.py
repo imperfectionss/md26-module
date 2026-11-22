@@ -161,6 +161,8 @@ def corps_envoye(client: Client, messages: list[dict], outils: list[dict] | None
         corps["max_tokens"] = f.max_tokens
     if f:
         corps.update(f.options)
+        # Une option a null retire le champ : {"temperature": null} chez Google.
+        corps = {k: v for k, v in corps.items() if v is not None}
     if outils:
         corps["tools"] = outils
     return json.loads(json.dumps(corps))      # une copie : messages va encore changer
