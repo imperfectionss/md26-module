@@ -60,7 +60,7 @@ else
     printf '   L adresse de la copie privee de votre binome, sur GitHub : '
     read -r DEPOT
   fi
-  [ -n "$DEPOT" ] || arret "Il faut l'adresse de votre copie (polycopie, partie R3)."
+  [ -n "$DEPOT" ] || arret "Il faut l'adresse de votre copie (polycopie, chapitre R3)."
   git clone "$DEPOT" "$DOSSIER" || arret "La copie n'a pas pu etre clonee. Verifiez l'adresse et vos droits."
   git -C "$DOSSIER" remote add module "$MODULE"
   ok "depot clone dans $DOSSIER"

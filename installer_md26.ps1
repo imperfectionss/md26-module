@@ -119,7 +119,7 @@ if (Test-Path (Join-Path $Dossier ".git")) {
         Write-Host "   Exemple : https://github.com/votre-compte/md26-binome-07"
         $Depot = Read-Host "   Adresse"
     }
-    if (-not $Depot) { Arret "Il faut l'adresse de votre copie (polycopie, partie R3)." }
+    if (-not $Depot) { Arret "Il faut l'adresse de votre copie (polycopie, chapitre R3)." }
     Write-Host "   git clone : une fenetre de connexion a GitHub peut s'ouvrir, acceptez-la."
     & $Git clone $Depot $Dossier
     if ($LASTEXITCODE -ne 0) { Arret "La copie n'a pas pu etre clonee. Verifiez l'adresse, et que vous y avez acces." }
@@ -142,7 +142,7 @@ if ($EnSalle) {
 }
 if (-not $fait) { & $VPy -m pip install -q -r requirements.txt; $fait = ($LASTEXITCODE -eq 0) }
 if (-not $fait) { Arret "Les bibliotheques ne se sont pas installees." }
-# PowerShell refuse sinon d'activer l'environnement virtuel (partie R3).
+# PowerShell refuse sinon d'activer l'environnement virtuel (chapitre R3).
 $politique = Get-ExecutionPolicy -Scope CurrentUser
 if ($politique -eq "Undefined" -or $politique -eq "Restricted") {
     # Ce script tourne lui-meme en mode Bypass : PowerShell previent alors que

@@ -2,7 +2,7 @@
 
 Le code partagé du module Intelligence Artificielle Agentique.
 Ce dépôt est un modèle : chaque binôme en fait sa copie privée, où il rend ses
-TP. Le polycopié, partie R3, explique chaque étape.
+TP. Le polycopié, chapitre R3, explique chaque étape.
 
 ## Faire la copie de votre binôme
 
@@ -12,7 +12,7 @@ TP. Le polycopié, partie R3, explique chaque étape.
 3. Dans votre copie : *Settings*, *Collaborators*, *Add people*. Ajoutez votre
    binôme, puis le compte de l'enseignant, `imperfectionss`.
 4. Remplissez `BINOME.md`, puis installez votre poste avec le script
-   d'installation (partie R3 du polycopié).
+   d'installation (chapitre R3 du polycopié).
 
 ## Ce qu'il contient
 
@@ -32,6 +32,14 @@ TP. Le polycopié, partie R3, explique chaque étape.
 Chaque TP a sa branche de départ, `tpN-depart`, publiée ici le jour de sa
 séance. À partir du TP1 bis, elle contient l'agent corrigé du TP précédent, le
 même pour tous (polycopié, §R8.4).
+
+## Après le module
+
+Votre copie reste privée. Pour montrer votre travail, chacun peut en faire un
+dépôt public à son nom, code venu de ce dépôt compris, en citant ce dépôt et
+en disant ce qui vient de lui : le polycopié, annexe E, dit quoi y mettre, quoi
+laisser dehors, et comment le présenter. Ce dépôt n'a pas de licence libre :
+cette permission est celle qu'il donne.
 
 ---
 
