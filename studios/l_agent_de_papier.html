@@ -35,6 +35,8 @@ th,td{border:1px solid var(--ligne);padding:8px 10px;text-align:left;vertical-al
 th{background:var(--surface)}
 code{font-family:var(--mono);font-size:15px;background:var(--code-bg);border-radius:6px;padding:1px 5px}
 @media (max-width:640px){body{font-size:17px}.manche{grid-template-columns:30px 1fr}table{font-size:14px}}
+summary{cursor:pointer;font-weight:700}
+.seul ol{padding-left:24px}.seul li{margin:8px 0}
 </style>
 </head>
 <body>
@@ -44,8 +46,9 @@ code{font-family:var(--mono);font-size:15px;background:var(--code-bg);border-rad
 
 <div class="cadre"><b>L'agent, joué à la main, sans ordinateur.</b> Trois
 étudiants tiennent les trois rôles d'une boucle agentique. Le reste de la salle
-regarde où ça part en vrille, nomme le mode d'échec, et note ce que la boucle
-aurait dû faire. On en sort le détecteur de l'étape 3.</div>
+regarde à quel tour la partie se perd, nomme le mode d'échec et note ce que la
+boucle aurait dû faire. Ces notes servent à écrire le détecteur de répétition, à
+l'étape 3 du TP7.</div>
 
 <div class="objectif"><span class="sur">L'objectif, donné au modèle</span>
 <p class="q">Un commerçant écrit : « les ventes encaissées sur la caisse 1
@@ -78,19 +81,42 @@ qu'il voit un appel déjà fait revenir, il le signale. C'est le code que vous
 décide de la suite.</p></div></div>
 <div class="manche"><span class="n">2</span><div><h3>On nomme le mode</h3>
 <p>Quand ça tourne mal, la salle tranche : <b>boucle</b> si le modèle redemande
-la même carte avec les mêmes arguments ; <b>oscillation</b> s'il fait l'aller-
-retour entre deux cartes ; <b>dérive</b> s'il se met à traiter autre chose que la
+la même carte avec les mêmes arguments ; <b>oscillation</b> s'il fait l'aller-retour
+entre deux cartes ; <b>dérive</b> s'il se met à traiter autre chose que la
 question du client.</p></div></div>
-<div class="manche"><span class="n">3</span><div><h3>On marque les trois sorties</h3>
+<div class="manche"><span class="n">3</span><div><h3>On prend les trois décisions</h3>
 <p>Le joueur « boucle » décide, avec la salle : sur combien de tours regarde-t-on
 en arrière ? Que fait-on quand on détecte une répétition, on arrête, on injecte
 un message, ou on change de stratégie ? Et comment laisse-t-on passer une
 pagination, le même outil avec un argument qui monte d'une unité ?</p></div></div>
 
 <h2>Ce que vous en sortez</h2>
-<p>Un diagramme de la boucle avec ses trois points de sortie, et les trois
+<p>Un dessin de la boucle, avec les trois endroits où elle peut s'arrêter : la
+réponse finale, la répétition détectée et le plafond de tours. Et les trois
 décisions prêtes à écrire : ce sont les trois questions de l'étape 3 du TP.</p>
 
+<details class="cadre seul">
+<summary>Vous faites ce studio seul ?</summary>
+<p>Le jeu demande trois personnes, et ce que rendent les cartes n'est pas dans
+votre dépôt. Seul, vous tenez le rôle de la boucle sur une partie déjà jouée :
+la trace du §10.1 du polycopié. Il vous faut une feuille, et de quoi cacher la
+trace.</p>
+<ol>
+<li><b>Découvrez la trace un tour à la fois.</b> À chaque tour, notez l'appel,
+nom et argument, et dites s'il a déjà été fait.</li>
+<li><b>Arrêtez l'agent.</b> Au tour où vous l'auriez coupé, écrivez le numéro du
+tour, et la phrase que vous lui auriez rendue à la place du résultat vide.
+Découvrez ensuite la fin.</li>
+<li><b>Dessinez la boucle :</b> le modèle demande, le code exécute, le résultat
+revient au modèle. Marquez les trois endroits où elle peut s'arrêter.</li>
+<li><b>Répondez par écrit aux trois questions</b> de la règle du jeu, point 3 :
+un nombre de tours, une action et une règle pour la pagination.</li>
+</ol>
+<p><b>Vous avez fini</b> quand votre règle passe deux contrôles. Appliquez-la à
+la main aux deux traces du MA-33, dans <code>micro/b7.html</code> : elle doit se
+déclencher sur la première, et laisser passer la seconde. Sinon, reprenez le
+nombre de tours, ou ce que vous comparez d'un appel à l'autre.</p>
+</details>
 </main>
 </body>
 </html>

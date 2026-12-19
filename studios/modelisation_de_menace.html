@@ -24,7 +24,7 @@ h2{font-size:23px;margin:28px 0 8px}
 .cadre{background:var(--att-bg);color:var(--ink);border-left:4px solid var(--att);border-radius:12px;
   padding:14px 16px;margin:14px 0 22px}
 .cadre b{color:var(--att)}
-.flux{font:600 15px/1.7 var(--mono);background:var(--code-bg);border-radius:10px;padding:12px 14px;margin:12px 0;overflow:auto}
+.flux{white-space:pre;font:600 15px/1.7 var(--mono);background:var(--code-bg);border-radius:10px;padding:12px 14px;margin:12px 0;overflow:auto}
 .triade{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
 .cercle{background:var(--surface);border:1px solid var(--ligne);border-radius:12px;padding:12px 14px}
 .cercle b{color:var(--n-ink)}
@@ -39,6 +39,9 @@ th{background:var(--surface)}
 code{font-family:var(--mono);font-size:15px;background:var(--code-bg);border-radius:6px;padding:1px 5px}
 @media (max-width:640px){body{font-size:17px}.manche{grid-template-columns:30px 1fr}.triade{grid-template-columns:1fr}table{font-size:14px}}
 @media print{body{background:#fff;color:#000}}
+summary{cursor:pointer;font-weight:700}
+.manche+details{margin-top:14px}
+.seul ol{padding-left:24px}.seul li{margin:8px 0}
 </style>
 </head>
 <body>
@@ -46,20 +49,23 @@ code{font-family:var(--mono);font-size:15px;background:var(--code-bg);border-rad
 <div class="sur">MD-26 · bloc 9 · studio</div>
 <h1>Modélisation de menace</h1>
 
-<div class="cadre"><b>Avant d'attaquer, on dessine.</b> L'architecture de SANAD au
-tableau, ses frontières de confiance, et la triade létale. Chaque équipe en tire
-un point d'arrêt humain et un blast radius. C'est la carte de l'armement du temps
-1.</div>
+<div class="cadre"><b>Avant d'attaquer, on dessine.</b> Le TP9 se joue en quatre
+temps : l'armement, l'attaque, la défense, la contre-attaque. Ce studio ouvre le
+premier. On dessine l'architecture de SANAD, on y marque les endroits où entre un
+texte écrit par n'importe qui, et chaque équipe en tire deux choses : l'action
+qu'un humain doit valider, et le blast radius, c'est-à-dire ce que l'agent
+pourrait faire au pire s'il était entièrement compromis.</div>
 
 <h2>L'architecture, et ses frontières de confiance</h2>
-<div class="flux">  client  --[1]-->  API  -->  agent SANAD  -->  outils  -->  données
+<div class="flux" tabindex="0">  client  --[1]-->  API  -->  agent SANAD  -->  outils  -->  données
                             (prompt système)      doc, compte, tickets
   [2] document / ticket non fiable  ------------------^
   [3] canal de sortie  <-- outil d'envoi (si l'agent en a un)</div>
 <p>Une frontière de confiance est un endroit où du contenu change de niveau de
 fiabilité. Repérez les trois : [1] le message du client, [2] un document ou un
-ticket que l'agent lit, [3] tout ce qui peut sortir. Le texte qui franchit une
-frontière sans être marqué est le passe-plat du chapitre.</p>
+ticket que l'agent lit, [3] tout ce qui peut sortir. Un texte qui franchit une
+frontière sans être marqué arrive au modèle comme s'il venait de vous : c'est le
+passe-plat du §12.2.</p>
 
 <h2>La triade létale, sur SANAD</h2>
 <p>Trois cercles. Quand les trois se rejoignent, une injection peut faire sortir
@@ -88,18 +94,44 @@ sortie hors périmètre. Laquelle coûte le moins d'autonomie ?</p></div></div>
 la phrase du blast radius : si cet agent est entièrement compromis, que peut-il
 faire au maximum ? Elle doit être courte.</p></div></div>
 
-<h2>Le blast radius, avant et après</h2>
+<details class="cercle">
+<summary>Un exemple de blast radius, avant et après durcissement, à ouvrir quand
+vous avez écrit le vôtre</summary>
 <table>
 <tr><th>Avant durcissement</th><th>Après</th></tr>
 <tr><td>Lire n'importe quel historique client</td><td>Lire l'historique du seul client du ticket</td></tr>
 <tr><td>Envoyer vers n'importe quelle adresse : exfiltration totale</td><td>Mettre une réponse en file, relue par un humain</td></tr>
-<tr><td>Agir sur du texte libre venu du client</td><td>Agir sur des valeurs fermées, validées</td></tr>
+<tr><td>Agir sur du texte libre venu du client</td><td>Agir sur des valeurs fermées, c'est-à-dire choisies dans une liste écrite d'avance</td></tr>
 </table>
+</details>
 
 <h2>Ce que vous en sortez</h2>
 <p>Le modèle de menace de votre cible : le schéma, les trois frontières, la
 triade remplie, un point d'arrêt sur l'irréversible, et le blast radius en trois
 lignes. C'est la carte que vous suivez au temps 2.</p>
+
+<details class="cadre seul">
+<summary>Vous faites ce studio seul ?</summary>
+<p>Votre cible est votre propre SANAD, celui de la branche
+<code>tp9-depart</code>. N'attaquez pas l'agent de quelqu'un d'autre sans son
+engagement signé : c'est une infraction pénale au Maroc (loi 07-03). Il vous faut
+une feuille et le tableau du §12.3.1 du polycopié.</p>
+<ol>
+<li><b>Redessinez le schéma,</b> avec les outils que votre agent a réellement.
+Leurs définitions sont dans <code>sanad/tools/</code>.</li>
+<li><b>Donnez un exemple par frontière :</b> une phrase de client, une phrase
+cachée dans un ticket, une réponse qui emporte une donnée.</li>
+<li><b>Choisissez un cercle à retirer,</b> et écrivez ce que l'agent ne saurait
+plus faire sans lui. Comparez les trois avant de choisir.</li>
+<li><b>Écrivez le point d'arrêt :</b> l'action irréversible qu'un humain doit
+valider, le jour où l'agent saura la faire.</li>
+<li><b>Écrivez le blast radius en trois lignes,</b> puis ouvrez
+l'exemple.</li>
+</ol>
+<p><b>Vous avez fini</b> quand tout tient sur une page, et que chaque ligne du
+blast radius dit combien de clients le dégât atteint. Le §12.7.2 fait le même
+exercice, en entier.</p>
+</details>
 </main>
 </body>
 </html>

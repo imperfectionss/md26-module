@@ -36,6 +36,8 @@ code{font-family:var(--mono);font-size:15px;background:var(--code-bg);border-rad
 pre{background:var(--code-bg);border-radius:10px;padding:12px 14px;overflow:auto;font-family:var(--mono);font-size:15px}
 @media (max-width:640px){body{font-size:17px}.manche{grid-template-columns:30px 1fr}table{font-size:14px}}
 @media print{body{background:#fff;color:#000}}
+summary{cursor:pointer;font-weight:700}
+.seul ol{padding-left:24px}.seul li{margin:8px 0}
 </style>
 </head>
 <body>
@@ -43,11 +45,11 @@ pre{background:var(--code-bg);border-radius:10px;padding:12px 14px;overflow:auto
 <div class="sur">MD-26 · bloc 8 · studio</div>
 <h1>Le procès du multi-agents</h1>
 
-<div class="cadre"><b>Un cahier des charges réel.</b> Une équipe défend
+<div class="cadre"><b>Un cahier des charges, deux camps.</b> Une équipe défend
 plusieurs agents, une autre défend l'agent unique, un jury tranche sur les
-chiffres, pas sur les goûts. Le calcul du jury est celui de l'étape 1 du TP :
-combien de tokens un seul agent demanderait-il, et tiennent-ils dans la
-fenêtre ?</div>
+chiffres. Le calcul du jury est celui de l'étape 1 du TP8 : combien de tokens un
+seul agent demanderait-il, et tiennent-ils dans la fenêtre, c'est-à-dire dans ce
+que le modèle peut lire en un appel ?</div>
 
 <div class="piece"><div class="sur">La pièce à conviction : le cahier des charges</div>
 <p>Rayonel veut un assistant qui, chaque lundi matin, lit les tickets de support
@@ -66,19 +68,25 @@ que le découpage choisi fait tenir chaque part.</p></div></div>
 accumulé (§11.2.1). Montrer que ces options sont moins chères et plus
 prévisibles qu'un second agent.</p></div></div>
 <div class="manche"><span class="n">3</span><div><h3>Le jury tranche sur les chiffres</h3>
-<p>Le jury fait le calcul, au tableau, et rend un verdict motivé. Pas
-d'impression, un nombre.</p></div></div>
+<p>Le jury compte les tokens qu'un seul agent devrait lire, et les compare à une
+fenêtre utile de 16 000 tokens, celle que le TP8 simule. À la matière, il
+ajoute 3 000 tokens pour le prompt système et les outils, et 20 000 pour
+l'historique de raisonnement. Son verdict s'appuie sur ce nombre.</p></div></div>
 
+<details class="piece">
+<summary>Le calcul du jury et l'arbre de décision, à ouvrir après les
+plaidoiries</summary>
 <h2>Le calcul du jury</h2>
-<pre>300 tickets x 400 tokens        = 120 000 tokens de matière
+<pre tabindex="0">300 tickets x 400 tokens        = 120 000 tokens de matière
 + prompt système et outils      =   3 000
 + historique de raisonnement    =  20 000
                                 ----------
                                   143 000 tokens</pre>
-<p>Une fenêtre utile de 16 000 tokens ne tient pas 143 000. Mais avant de
-découper en agents : un filtre en code qui ne garde que les tickets ouverts de
-la semaine, ou un pré-comptage des thèmes, ramène souvent la matière sous la
-fenêtre. Le multi-agents arrive en troisième position, pas en première.</p>
+<p>143 000 tokens ne tiennent pas dans une fenêtre utile de 16 000. Avant de
+découper en agents, deux options coûtent moins cher : réduire la matière en code,
+par un filtre qui ne garde que les tickets ouverts ou par un pré-comptage des
+thèmes, puis traiter par lots. Le multi-agents arrive en troisième
+position.</p>
 
 <h2>Le verdict, et l'arbre de décision</h2>
 <table>
@@ -88,12 +96,32 @@ fenêtre. Le multi-agents arrive en troisième position, pas en première.</p>
 <tr><td>Ne tient pas, ne se réduit pas, mais se traite en plusieurs passes</td><td>Traiter par lots, avec un état accumulé.</td></tr>
 <tr><td>Aucune des deux options ne suffit</td><td>Alors, découper : un superviseur et des exécutants, chacun avec son contrat d'interface.</td></tr>
 </table>
+</details>
 
 <h2>Ce que vous en sortez</h2>
 <p>L'arbre de décision de l'étape 1, appliqué à votre jeu de tâches : pour
 chacune, combien de tokens un seul agent demanderait, et de quel côté de la
 fenêtre ce nombre tombe. Une conclusion qui dit « un seul agent suffit » est une
 conclusion complète.</p>
+
+<details class="cadre seul">
+<summary>Vous faites ce studio seul ?</summary>
+<p>Vous plaidez pour les deux camps, puis vous jugez. Il vous faut une feuille.
+Gardez fermée la partie « Le calcul du jury » jusqu'au troisième geste.</p>
+<ol>
+<li><b>Plaidez pour plusieurs agents,</b> en trois phrases : quels exécutants,
+ce que chacun lit et pourquoi la fenêtre impose ce découpage.</li>
+<li><b>Plaidez pour l'agent unique,</b> en trois phrases : ce que vous réduiriez
+dans les tickets avant de les donner au modèle, et comment.</li>
+<li><b>Jugez.</b> Faites l'addition demandée au jury, comparez-la à la fenêtre,
+et écrivez votre verdict. Ouvrez ensuite la partie fermée, et comparez.</li>
+<li><b>Changez de fenêtre.</b> Refaites la comparaison avec celle de votre
+modèle de mesure (annexe C, §7). Le verdict change-t-il ?</li>
+</ol>
+<p><b>Vous avez fini</b> quand vous avez un nombre de tokens, deux verdicts et la
+ligne de l'arbre qui correspond à chacun. Le §11.2.1 du polycopié pose les mêmes
+questions, dans le même ordre.</p>
+</details>
 </main>
 </body>
 </html>

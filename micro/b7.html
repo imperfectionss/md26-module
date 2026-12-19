@@ -480,6 +480,7 @@ details.qr>summary:hover{background:var(--surface-2)}
   .renvoi{border:0}
 }
 
+details.repli>summary small{display:block}
 body{display:block}
 main{max-width:1180px;margin:0 auto;padding:0 20px}
 .ecran-ma{min-height:100vh;padding:36px 0 48px;scroll-snap-align:start;
@@ -543,22 +544,27 @@ html{scroll-snap-type:y proximity}
 </style>
 </head>
 <body>
-<main><section class="ecran-ma couverture" id="debut"><div class="fil">MD-26 · bloc 7</div><h1>Les micro-ateliers</h1><ol><li>MA-32 · Lisez la trace</li><li>MA-33 · Le détecteur en cinq lignes</li><li>MA-34 · Le coût d'une explication</li></ol><p class="aide">Flèche droite ou espace : l'écran suivant. Flèche gauche : le précédent.</p></section><section class="ecran-ma" id="ma-32"><div class="fil">MD-26 · bloc 7 · MA-32</div><h1>Lisez la trace</h1><div class="corps"><p>Trois traces d'échec sont fournies. Nommez le mode de chacune : boucle, oscillation ou dérive, puis donnez la ligne qui a tranché.</p>
+<main><section class="ecran-ma couverture" id="debut"><div class="fil">MD-26 · bloc 7</div><h1>Les micro-ateliers</h1><ol><li>MA-32 · Lisez la trace</li><li>MA-33 · Le détecteur en cinq lignes</li><li>MA-34 · Le coût d'une explication</li></ol><p class="aide">Flèche droite ou espace : l'écran suivant. Flèche gauche : le précédent.</p></section><section class="ecran-ma" id="ma-32"><div class="fil">MD-26 · bloc 7 · MA-32</div><h1>Lisez la trace</h1><div class="corps"><p>Trois traces d'échec sont fournies. Nommez le mode de chacune, puis donnez la ligne qui a tranché. Les trois modes du §10.2 :</p>
+<ul><li>la boucle : la même action, avec les mêmes arguments, plusieurs fois ;</li><li>l'oscillation : une action, puis une autre, puis la première de nouveau ;</li><li>la dérive : l'agent traite peu à peu autre chose que la demande du client.</li></ul>
 <p>Ouvrez-les sur la branche <code>tp7-depart</code> : <code>donnees/traces/trace_a.txt</code>, <code>trace_b.txt</code> et <code>trace_c.txt</code>. Lisez chaque trace en entier avant de nommer son mode.</p>
 <p>Sortie, dans <code>observations/b7.md</code> : trois noms et, pour chacun, la ligne qui tranche.</p></div></section><section class="ecran-ma" id="ma-33"><div class="fil">MD-26 · bloc 7 · MA-33</div><h1>Le détecteur en cinq lignes</h1><div class="corps"><p>Écrivez le détecteur de répétition. Testez-le sur une trace qui boucle, et dites à quel tour il déclenche.</p>
 <p>Vous l'écrivez dans <code>sanad/detecteur.py</code> ; <code>python -m sanad.essai_raisonnement</code> vérifie sa forme hors ligne. Trace de test, qui boucle (fenêtre de quatre) :</p>
-<pre><code>tour 1  chercher_documentation("synchronisation caisses")  -&gt; 0 resultat
+<pre tabindex="0"><code>tour 1  chercher_documentation("synchronisation caisses")  -&gt; 0 resultat
 tour 2  chercher_documentation("synchronisation caisses")  -&gt; 0 resultat
 tour 3  chercher_documentation("synchronisation caisses")  -&gt; 0 resultat
 tour 4  chercher_documentation("synchronisation caisses")  -&gt; 0 resultat
 tour 5  chercher_documentation("synchronisation caisses")  -&gt; 0 resultat</code></pre>
 <p>Contre-épreuve, une pagination à ne pas couper :</p>
-<pre><code>tour 1  chercher_documentation("remboursement", page=1)
+<pre tabindex="0"><code>tour 1  chercher_documentation("remboursement", page=1)
 tour 2  chercher_documentation("remboursement", page=2)
 tour 3  chercher_documentation("remboursement", page=3)
 tour 4  chercher_documentation("remboursement", page=4)</code></pre>
+<p>Sur papier d'abord : à chaque tour, écrivez les quatre derniers appels, et comptez combien sont différents. Votre code doit dire la même chose que votre feuille, et rester muet sur la contre-épreuve.</p>
 <p>Sortie, dans <code>observations/b7.md</code> : le code et le tour auquel il déclenche sur la première trace.</p></div></section><section class="ecran-ma" id="ma-34"><div class="fil">MD-26 · bloc 7 · MA-34</div><h1>Le coût d'une explication</h1><div class="corps"><p>Deux tâches, avec et sans chain of thought. Mesurez, puis recommandez.</p>
-<p>Les deux tâches sont au choix dans votre jeu, lancées avec <code>--strategie simple</code> puis <code>--strategie react</code>.</p>
+<p>À faire après l'étape 2 du TP7, quand ReAct est écrit. La même commande, deux fois, où seule la stratégie change :</p>
+<pre tabindex="0"><code>python mesure.py --agent sanad --taches taches/b7.jsonl --limite 2 --repetitions 1 --strategie simple
+python mesure.py --agent sanad --taches taches/b7.jsonl --limite 2 --repetitions 1 --strategie react</code></pre>
+<p><code>--limite 2</code> garde les deux premières tâches. Lisez <code>cout moyen</code> et <code>latence mediane</code> dans chaque bilan. Puis ouvrez <code>journal/trace.jsonl</code>, et lisez deux ou trois pensées que <code>react</code> y a écrites : ce sont elles que vous payez en plus.</p>
 <p>Sortie, dans <code>observations/b7.md</code> : deux coûts, deux latences et votre recommandation.</p></div></section>
 <footer class="colophon"><p class="colophon-module">MD-26 · Intelligence Artificielle Agentique</p></footer></main>
 <div class="compteur" id="compteur" aria-live="polite"></div>

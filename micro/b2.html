@@ -480,6 +480,7 @@ details.qr>summary:hover{background:var(--surface-2)}
   .renvoi{border:0}
 }
 
+details.repli>summary small{display:block}
 body{display:block}
 main{max-width:1180px;margin:0 auto;padding:0 20px}
 .ecran-ma{min-height:100vh;padding:36px 0 48px;scroll-snap-align:start;
@@ -544,19 +545,19 @@ html{scroll-snap-type:y proximity}
 </head>
 <body>
 <main><section class="ecran-ma couverture" id="debut"><div class="fil">MD-26 · bloc 2</div><h1>Les micro-ateliers</h1><ol><li>MA-15 · L'aiguille, trois fois</li><li>MA-16 · Votre budget</li><li>MA-17 · Le cache, en une ligne</li><li>MA-18 · Ce que le résumé a mangé</li></ol><p class="aide">Flèche droite ou espace : l'écran suivant. Flèche gauche : le précédent.</p></section><section class="ecran-ma" id="ma-15"><div class="fil">MD-26 · bloc 2 · MA-15</div><h1>L'aiguille, trois fois</h1><div class="corps"><p>Le même fait, au début, au milieu et à la fin d'un contexte de 20 000 tokens. Deux essais par position.</p>
-<pre><code>python micro/ma15_aiguille.py</code></pre>
+<pre tabindex="0"><code>python micro/ma15_aiguille.py</code></pre>
 <ul><li>À lancer à la racine de la branche <code>tp2-depart</code> : le script reprend le corpus de 300 pages et la question de <code>tp2.py</code>.</li><li>Le fait est celui du chapitre 5, §5.1 : le délai de régularisation d'un double prélèvement, écrit à la page 7 ; les pages 11 et 12, qui le répètent, sont retirées du contexte.</li><li>Six appels, chez votre fournisseur de mesure, la ligne <code>FOURNISSEUR_MESURE</code> de <code>.env</code>. Chez Groq, l'offre gratuite refuse tout appel de plus de 8 000 tokens.</li><li>Chaque ligne affichée donne la position et le verdict, juste ou faux, puis les tokens comptés par l'API.</li></ul>
 <p>Avant de lancer, prédisez : sur deux essais, combien de réponses justes au milieu ?</p>
 <p>Sortie, dans <code>observations/b2.md</code> : trois résultats sur deux essais et une phrase sur ce qu'ils ne suffisent pas à prouver.</p></div></section><section class="ecran-ma" id="ma-16"><div class="fil">MD-26 · bloc 2 · MA-16</div><h1>Votre budget</h1><div class="corps"><p>Ce qui part au modèle au cinquième message d'une conversation, rangé poste par poste.</p>
-<pre><code>python micro/ma16_budget.py</code></pre>
+<pre tabindex="0"><code>python micro/ma16_budget.py</code></pre>
 <ul><li>Sans réseau ni clé : le script rejoue la conversation <code>b2-01</code> du TP2 avec l'agent de la branche <code>tp2-depart</code>, à partir des réponses capturées dans <code>hors_ligne/reference/</code>, et s'arrête au cinquième message du client.</li><li>Il affiche chaque morceau du premier appel de ce message : son rôle, ses premiers mots et ses tokens estimés, à quatre caractères par token. Puis le poids estimé des définitions d'outils et le compte de l'API.</li></ul>
 <p>Rangez chaque morceau dans l'un des cinq postes du chapitre 5, §5.3 : prompt système, définitions d'outils, documents, historique, question courante.</p>
 <p>Sortie, dans <code>observations/b2.md</code> : cinq nombres et leur total, puis le poste que vous attaqueriez en premier, avec sa raison en une phrase.</p></div></section><section class="ecran-ma" id="ma-17"><div class="fil">MD-26 · bloc 2 · MA-17</div><h1>Le cache, en une ligne</h1><div class="corps"><p>Une ligne déplace l'heure du début à la fin de ce qui part au modèle. Lisez ce que devient le cache.</p>
-<pre><code>python micro/ma17_cache.py</code></pre>
+<pre tabindex="0"><code>python micro/ma17_cache.py</code></pre>
 <ul><li>Cinq appels chez votre fournisseur de mesure. Le prompt système ne change pas d'un appel à l'autre : les instructions de SANAD et trois pages de la documentation, un peu plus de 2 000 tokens. Chaque appel pose une autre question.</li><li>La ligne <code>HORODATAGE = "debut"</code> écrit l'heure exacte, à la seconde, en tête du prompt système.</li><li>Pour chaque appel, le script affiche trois nombres : les tokens envoyés, <code>tokens_caches</code> (les tokens lus dans le cache) et le coût. Puis le total des cinq.</li></ul>
 <p>Lancez-le une fois. Changez la ligne en <code>HORODATAGE = "fin"</code> : l'heure passe à la fin du dernier message. Avant de relancer, prédisez <code>tokens_caches</code> au deuxième appel.</p>
 <p>Sortie, dans <code>observations/b2.md</code> : les deux coûts totaux et le pourcentage gagné.</p></div></section><section class="ecran-ma" id="ma-18"><div class="fil">MD-26 · bloc 2 · MA-18</div><h1>Ce que le résumé a mangé</h1><div class="corps"><p>Une conversation de trente tours, résumée au tour 25. Trouvez ce que le résumé a perdu, et qui aurait servi.</p>
-<ol><li>Ouvrez <code>micro/ma18_conversation.md</code> : les tours 1 à 24, puis les six messages que le client envoie ensuite, aux tours 25 à 30.</li><li>Lancez <code>python micro/ma18_resume.py</code> : un appel, chez votre fournisseur principal, qui résume les tours 1 à 24 et écrit le résumé dans <code>journal/ma18_resume.txt</code>. À partir du tour 25, SANAD ne voit plus que lui.</li><li>Pour chacun des six messages, demandez-vous si le résumé suffit pour répondre juste.</li></ol>
+<ol><li>Ouvrez <code>micro/ma18_conversation.md</code> : les tours 1 à 24, puis les six messages que le client envoie ensuite, aux tours 25 à 30.</li><li>Lancez <code>python micro/ma18_resume.py</code> : un appel, chez votre fournisseur principal, qui résume les tours 1 à 24 et écrit le résumé dans <code>journal/ma18_resume.txt</code>. À partir du tour 25, SANAD ne voit plus que lui.</li><li>Pour chacun des six messages, écrivez ce qu'il faut savoir du client pour répondre juste, en vous aidant de <code>donnees/doc_sanad/</code> : une page y pose parfois une condition. Cherchez ensuite cette information dans le résumé. Si elle n'y est pas, retrouvez-la dans les tours 1 à 24 : c'est la phrase perdue.</li></ol>
 <p>Sortie, dans <code>observations/b2.md</code> : la phrase perdue, recopiée telle que le client l'a écrite, avec son tour et le tour du message qui en avait besoin.</p></div></section>
 <footer class="colophon"><p class="colophon-module">MD-26 · Intelligence Artificielle Agentique</p></footer></main>
 <div class="compteur" id="compteur" aria-live="polite"></div>

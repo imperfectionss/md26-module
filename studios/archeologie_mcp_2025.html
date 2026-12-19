@@ -44,6 +44,8 @@ th{background:var(--surface)}
 @media (max-width:640px){body{font-size:17px}.passage{grid-template-columns:34px 1fr}
   table{font-size:15px}}
 @media print{body{background:#fff;color:#000}.support{border:0;padding:0}}
+summary{cursor:pointer;font-weight:700}
+.seul ol{padding-left:24px}.seul li{margin:8px 0}
 </style>
 </head>
 <body>
@@ -51,12 +53,14 @@ th{background:var(--surface)}
 <div class="sur">MD-26 · bloc 4 · studio</div>
 <h1>Archéologie de spécification</h1>
 
-<div class="cadre"><b>Un support daté de septembre 2025, projeté tel quel.</b>
-Il décrit la révision de MCP du 18 juin 2025. Plusieurs de ses passages sont
-faux aujourd'hui, et un l'était déjà le jour où il a été écrit. La révision en
-vigueur, celle du 28 juillet 2026, et son journal de modifications en main :
-pour chaque passage numéroté, vrai ou faux aujourd'hui, et ce qu'il casserait
-dans du code écrit en le suivant.</div>
+<div class="cadre"><b>Un support de cours daté de septembre 2025, laissé tel
+quel.</b> Il explique MCP, le protocole qui branche un agent sur des serveurs
+d'outils, dans sa révision du 18 juin 2025. Plusieurs de ses passages sont faux
+aujourd'hui, et un l'était déjà le jour où il a été écrit. Ouvrez le
+<a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">journal
+de modifications</a> de la révision en vigueur, celle du 28 juillet 2026. Pour
+chaque passage numéroté, dites s'il est vrai ou faux aujourd'hui, et ce qu'il
+casserait dans du code écrit en le suivant.</div>
 
 <article class="support">
 <header>
@@ -213,8 +217,33 @@ s'en servir, ce qu'il rend.</p>
 </table>
 <p>Lisez la date de chaque page que vous ouvrez. Un support écrit sur la
 révision de juin 2025 a deux révisions de retard : celle du 25 novembre 2025 a
-son propre journal.</p>
+<a href="https://modelcontextprotocol.io/specification/2025-11-25/changelog">son
+propre journal</a>.</p>
 </section>
+
+<details class="cadre seul">
+<summary>Vous faites ce studio seul ?</summary>
+<p>Il vous faut cette page, les deux journaux liés plus haut et la fiche de
+migration, recopiée dans un fichier. Un seul geste, répété seize fois :</p>
+<ol>
+<li><b>Relevez les mots techniques du passage</b> : un nom de méthode comme
+<code>ping</code>, un en-tête, le nom d'un transport.</li>
+<li><b>Cherchez chaque mot dans les deux journaux</b>, avec Ctrl+F. Ils sont en
+anglais. Un extrait du premier est traduit dans <code>micro/b4.html</code>, au
+MA-25.</li>
+<li><b>Le mot y est :</b> notez la ligne du journal, ce qu'elle change, puis le
+code de 2025 qui ne marcherait plus. <b>Il n'y est pas :</b> ouvrez la page de
+la spécification qui en parle avant d'écrire « vrai ».</li>
+<li><b>Les passages 8 et 11 montrent du code.</b> Il dépend aussi de la
+bibliothèque <code>mcp</code>, qui a ses propres versions, et les journaux du
+protocole n'en parlent pas. Lancez-le avec celle que le TP4 installe, et lisez
+le message d'erreur, s'il y en a un.</li>
+</ol>
+<p><b>Vous avez fini</b> quand les seize lignes sont remplies, et que chaque
+« faux » s'appuie sur une ligne de journal ou sur un message d'erreur. Le rendu
+du TP4 vous en demandera trois, au point 5. Pour vous relire, l'annexe B du
+polycopié, §11, résume la révision en vigueur.</p>
+</details>
 </main>
 </body>
 </html>

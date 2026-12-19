@@ -35,6 +35,8 @@ code{font-family:var(--mono);font-size:15px;background:var(--code-bg);border-rad
 pre{background:var(--code-bg);border-radius:10px;padding:12px 14px;overflow:auto;font-family:var(--mono);font-size:15px}
 @media (max-width:640px){body{font-size:17px}.manche{grid-template-columns:30px 1fr}table{font-size:14px}}
 @media print{body{background:#fff;color:#000}}
+summary{cursor:pointer;font-weight:700}
+.seul ol{padding-left:24px}.seul li{margin:8px 0}
 </style>
 </head>
 <body>
@@ -43,9 +45,10 @@ pre{background:var(--code-bg);border-radius:10px;padding:12px 14px;overflow:auto
 <h1>Le devis</h1>
 
 <div class="cadre"><b>Un client, un volume, un devis.</b> On ne vend pas un taux
-de résolution : on vend un prix, une marge et une limite claire. Le prix plancher
-se calcule depuis le coût mesuré, pas depuis une impression. À la fin du TP11,
-vous recalculez ce devis avec le coût de votre agent après vos deux leviers.</div>
+de résolution : on vend un prix et une limite claire. Une résolution vérifiée est
+une conversation dont la réponse a été contrôlée et jugée juste ; son coût, vous
+l'avez mesuré au TP10, et le prix plancher en découle. À la fin du TP11, vous
+recalculez ce devis avec le coût de votre agent après vos deux leviers.</div>
 
 <div class="piece"><span class="sur">Le client</span>
 <p>Une chaîne de pharmacies de quartier, douze points de vente, utilise Rayonel.
@@ -53,7 +56,7 @@ Elle veut que SANAD réponde aux questions de ses gérants : environ 3 000
 conversations par mois. Elle demande un prix, et ce que ça lui garantit.</p></div>
 
 <h2>Le devis à remplir</h2>
-<pre>coût par résolution vérifiée   ?,?? $   (votre mesure du TP10)
+<pre tabindex="0">coût par résolution vérifiée   ?,?? $   (votre mesure du TP10)
 x conversations résolues       3 000 x taux vérifié
 + hébergement                  ?? $ / mois
 + temps humain                 1 h / mois, au tarif que vous posez
@@ -75,8 +78,8 @@ médicaments, il ne remplace pas un pharmacien, il transmet ce qu'il ne sait pas
 Un devis sans cette ligne se retourne contre vous.</p></div></div>
 <div class="manche"><span class="n">3</span><div><h3>Le jury achète, ou pas</h3>
 <p>Une équipe présente son devis, une autre joue le client. Le client achète si
-le prix tient face aux 0,99 $ du produit du marché, qui est un prix et pas un
-coût, et si la limite le rassure. Sinon, il explique pourquoi.</p></div></div>
+le prix tient face aux 0,99 $ par résolution du produit du marché, Fin (§R1.3),
+et si la limite le rassure. Sinon, il explique pourquoi.</p></div></div>
 
 <h2>Le repère du semestre</h2>
 <p>La cible du module : moins de 0,10 $ par résolution vérifiée. Les 0,99 $ du
@@ -85,10 +88,36 @@ suppose au silence du client. Dites ce que votre prix laisse comme marge, une
 heure de travail humain par mois comprise.</p>
 
 <h2>Ce que vous en sortez</h2>
-<p>Un devis complet : le coût mesuré, le plancher, la marge, et la limite. À la
+<p>Un devis complet : le coût mesuré, le plancher, la marge et la limite. À la
 fin du TP, vous le recalculez avec le coût réel de votre agent, après vos deux
 leviers. C'est la dernière question du semestre : votre agent est-il vendable, et
 à quel prix ?</p>
+
+<details class="cadre seul">
+<summary>Vous faites ce studio seul ?</summary>
+<p>Vous jouez le vendeur, puis le client. Il vous faut une feuille de calcul et
+le fichier <code>mesures/pass1.json</code> de votre TP10.</p>
+<ol>
+<li><b>Réunissez quatre nombres, chacun avec sa source :</b> votre coût par
+résolution vérifiée et votre taux, dans les champs
+<code>cout_par_resolution</code> et <code>taux_resolution</code> ; le prix
+mensuel d'un petit serveur, sur le site d'un hébergeur ; le coût d'une heure de
+travail. Sans mesure du TP10, prenez la cible de 0,10 $ et un taux que vous
+posez, et écrivez que ce sont des hypothèses.</li>
+<li><b>Calculez le devis de haut en bas,</b> tout en dollars. Un montant en
+dirhams se convertit au taux du jour, que vous datez.</li>
+<li><b>Divisez le coût mensuel par le nombre de résolutions du mois.</b> Ce
+prix plancher par résolution se compare aux 0,99 $.</li>
+<li><b>Posez votre marge,</b> puis écrivez trois choses que l'agent ne fait
+pas.</li>
+<li><b>Devenez le client.</b> Écrivez deux objections, l'une sur le prix,
+l'autre sur la limite, et répondez-y par un nombre ou par une ligne du
+devis.</li>
+</ol>
+<p><b>Vous avez fini</b> quand le devis tient sur une page et que chaque nombre a
+sa source. Pour le contrôler, refaites le calcul avec deux fois moins de
+conversations, et dites quelles lignes ont bougé et lesquelles non.</p>
+</details>
 </main>
 </body>
 </html>

@@ -2,6 +2,8 @@
 .env
 .env.*
 !.env.exemple
+# Le fichier des cles du conteneur (TP11), sanad.env ou un autre nom.
+*.env
 
 # L'environnement virtuel et les fichiers que Python reconstruit
 .venv/

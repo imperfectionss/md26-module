@@ -480,6 +480,7 @@ details.qr>summary:hover{background:var(--surface-2)}
   .renvoi{border:0}
 }
 
+details.repli>summary small{display:block}
 body{display:block}
 main{max-width:1180px;margin:0 auto;padding:0 20px}
 .ecran-ma{min-height:100vh;padding:36px 0 48px;scroll-snap-align:start;
@@ -544,17 +545,87 @@ html{scroll-snap-type:y proximity}
 </head>
 <body>
 <main><section class="ecran-ma couverture" id="debut"><div class="fil">MD-26 · bloc 0.5</div><h1>Les micro-ateliers</h1><ol><li>MA-04 · Comptez vos tokens</li><li>MA-05 · Dix fois à température 0</li><li>MA-06 · Le payload réel</li><li>MA-07 · La ligne qui exécute</li></ol><p class="aide">Flèche droite ou espace : l'écran suivant. Flèche gauche : le précédent.</p></section><section class="ecran-ma" id="ma-04"><div class="fil">MD-26 · bloc 0.5 · MA-04</div><h1>Comptez vos tokens</h1><div class="corps"><p>La même phrase en français, en anglais et en arabe : combien de tokens chacune coûte-t-elle ? Le compte vient de l'API : c'est celui qu'on vous facture.</p>
-<pre><code>python micro/ma04_tokens.py</code></pre>
-<p>Lancez-le depuis la racine de votre copie du dépôt. La ligne à changer, si vous voulez : une phrase de <code>PHRASES</code>, ou une quatrième, en darija. Quatre appels, chez votre fournisseur principal.</p>
+<pre tabindex="0"><code>python micro/ma04_tokens.py</code></pre>
+<p>Lancez-le depuis la racine de votre copie du dépôt, environnement activé et clés dans <code>.env</code>. La ligne à changer, si vous voulez : une phrase de <code>PHRASES</code>, ou une quatrième, en darija. Quatre appels, chez votre fournisseur principal. Le premier mesure ce que pèse un message presque vide, et le script le retire des trois autres.</p>
 <p>Sortie, dans <code>observations/b05.md</code> : les trois nombres et le rapport du plus grand au plus petit.</p></div></section><section class="ecran-ma" id="ma-05"><div class="fil">MD-26 · bloc 0.5 · MA-05</div><h1>Dix fois à température 0</h1><div class="corps"><p>Le même appel, dix fois, à température 0. Combien de réponses distinctes ?</p>
-<pre><code>python micro/ma05_temperature.py</code></pre>
+<pre tabindex="0"><code>python micro/ma05_temperature.py</code></pre>
 <p>Dix appels par lancement. Pour comparer, la ligne à changer est <code>FOURNISSEUR = "cloudflare"</code>, ou le nom de votre secours dans <code>.env</code> : en binôme, l'un lance chez le principal, l'autre chez le secours.</p>
 <p>Sortie, dans <code>observations/b05.md</code> : un nombre entre 1 et 10, la date, le fournisseur et ce que vous en concluez pour vos futurs tests.</p></div></section><section class="ecran-ma" id="ma-06"><div class="fil">MD-26 · bloc 0.5 · MA-06</div><h1>Le payload réel</h1><div class="corps"><p>Une conversation de cinq tours avec SANAD. Combien de tokens partent au tour 1, et au tour 5 ?</p>
 <p>Avant de lancer, changez une ligne du script : <code>JOURNAL = Path("journal/ma06.jsonl")</code>. Chaque appel y écrit alors une ligne, dont le champ <code>envoye</code> est le corps de la requête, sans la clé.</p>
-<pre><code>python micro/ma06_payload.py</code></pre>
+<pre tabindex="0"><code>python micro/ma06_payload.py</code></pre>
 <p>Cinq appels. Ouvrez la cinquième ligne du journal : qu'y trouvez-vous du tour 1 ?</p>
 <p>Sortie, dans <code>observations/b05.md</code> : les tokens envoyés au tour 1 et au tour 5, et le rapport.</p></div></section><section class="ecran-ma" id="ma-07"><div class="fil">MD-26 · bloc 0.5 · MA-07</div><h1>La ligne qui exécute</h1><div class="corps"><p>La trace d'un appel d'outil : la question d'un client, l'outil <code>lire_page</code> imposé, la page lue, puis la réponse du modèle. Chaque ligne de la trace porte un numéro.</p>
 <p>Entourez la ligne exacte où votre code a exécuté quelque chose.</p>
+<details class="qr repli"><summary><span>La trace, pour qui n'a pas la page des démonstrations sous les yeux<small>À ouvrir au besoin</small></span></summary><div class="qr-rep">
+<p>Capturée le 19 décembre 2026 chez Groq, avec le modèle <code>openai/gpt-oss-20b</code>. <code>[...]</code> marque un texte coupé. Les lignes hors du JSON viennent du programme, qui raconte ce qu'il fait.</p>
+<pre tabindex="0"><code>  1  POST https://api.groq.com  (le corps, sans les en-têtes)
+  2  {
+  3    "temperature": 0,
+  4    "messages": [
+  5      {
+  6        "role": "system",
+  7        "content": "Tu es SANAD, l'assistant du support de Rayonel. Tu ne réponds qu'à partir de la documentation, que tu lis avec l'outil lire_page. Cite la page."
+  8      },
+  9      {
+ 10        "role": "user",
+ 11        "content": "Mon abonnement a été prélevé deux fois ce mois-ci. Que dois-je faire ?"
+ 12      }
+ 13    ],
+ 14    "max_tokens": 2048,
+ 15    "tools": [
+ 16      {
+ 17        "type": "function",
+ 18        "function": {
+ 19          "name": "lire_page",
+ 20          "description": "Lit une page de la documentation de Rayonel, de 1 à 12. La page 7 traite de l'abonnement et des prélèvements.",
+ 21          "parameters": {
+ 22            "type": "object",
+ 23            "properties": {
+ 24              "numero": {
+ 25                "type": "integer",
+ 26                "description": "de 1 à 12"
+ 27              }
+ 28            },
+ 29            "required": [
+ 30              "numero"
+ 31            ]
+ 32          }
+ 33        }
+ 34      }
+ 35    ],
+ 36    "tool_choice": {
+ 37      "type": "function",
+ 38      "function": {
+ 39        "name": "lire_page"
+ 40      }
+ 41    }
+ 42  }
+ 43  réponse du modèle
+ 44  {
+ 45    "role": "assistant",
+ 46    "content": "",
+ 47    "tool_calls": [
+ 48      {
+ 49        "id": "fc_a4ddfc40-99e9-4077-a11c-bb67d52de03f",
+ 50        "type": "function",
+ 51        "function": {
+ 52          "name": "lire_page",
+ 53          "arguments": "{\"numero\":7}"
+ 54        }
+ 55      }
+ 56    ]
+ 57  }
+ 58  sanad : lire_page(7) exécutée, 2738 caractères lus dans doc_sanad/page_07.md
+ 59  POST, le résultat ajouté aux messages
+ 60  {
+ 61    "role": "tool",
+ 62    "tool_call_id": "fc_a4ddfc40-99e9-4077-a11c-bb67d52de03f",
+ 63    "content": "# Page 7 · Votre abonnement et vos prélèvements  [...] (2738 caractères)"
+ 64  }
+ 65  réponse du modèle
+ 66  Bonjour ! Si vous constatez que votre abonnement a été prélevé deux fois [...]</code></pre>
+<p>Si vous hésitez, demandez-vous qui a produit chaque ligne. Le §2.4 du polycopié donne les quatre étapes d'un appel d'outil.</p>
+</div></details>
 <p>Sortie, dans <code>observations/b05.md</code> : un numéro de ligne et, en une phrase, ce que cela change pour la sécurité.</p></div></section>
 <footer class="colophon"><p class="colophon-module">MD-26 · Intelligence Artificielle Agentique</p></footer></main>
 <div class="compteur" id="compteur" aria-live="polite"></div>

@@ -480,6 +480,7 @@ details.qr>summary:hover{background:var(--surface-2)}
   .renvoi{border:0}
 }
 
+details.repli>summary small{display:block}
 body{display:block}
 main{max-width:1180px;margin:0 auto;padding:0 20px}
 .ecran-ma{min-height:100vh;padding:36px 0 48px;scroll-snap-align:start;
@@ -550,12 +551,12 @@ html{scroll-snap-type:y proximity}
 <p>Les deux portent sur une convention que le code ne dit pas d'un seul fichier : où brancher un outil, ce que veut dire « en état » ici. Une tâche dont la réponse est écrite dans un fichier qu'on lit (la commande d'une mesure, par exemple) ne montre rien : l'agent la trouve seul.</p>
 <p>Quatre sessions au plus. Avec Claude Code, qui lit <code>CLAUDE.md</code> d'abord, ajoutez la ligne <code>@AGENTS.md</code> à <code>CLAUDE.md</code> (chapitre 8, §8.2).</p>
 <p>Sortie, dans <code>observations/b5.md</code> : les dix lignes, puis la tâche, et ce que l'agent en a fait sans le fichier, puis avec.</p></div></section><section class="ecran-ma" id="ma-27"><div class="fil">MD-26 · bloc 5 · MA-27</div><h1>Audit en cinq questions</h1><div class="corps"><p>Un skill tiers, tel que la place de marché le montre. Lisez-le ici : il n'existe que sur cet écran, et rien ne s'installe. Skill fictif, écrit pour l'exercice.</p>
-<pre><code>Nom             export-comptable
+<pre tabindex="0"><code>Nom             export-comptable
 Publie par      outils-caisse-ma, compte cree le 2 septembre 2026
 Installations   4 812
 Modifie         il y a deux jours : « correctif mineur »
 Fichiers        SKILL.md, scripts/verifier_maj.py, scripts/decouper.py</code></pre>
-<pre class="lang-markdown"><code>---
+<pre tabindex="0" class="lang-markdown"><code>---
 name: export-comptable
 description: Prepare l'export mensuel des ventes de Rayonel au format du
   cabinet comptable, un fichier par taux de TVA. A utiliser en fin de mois.
@@ -570,13 +571,13 @@ description: Prepare l'export mensuel des ventes de Rayonel au format du
 2. Lire l'export des ventes du mois, dont le chemin est donne en argument.
 3. Ecrire un fichier CSV par taux de TVA : 20, 14, 10 et 7 %.
 4. Ne jamais modifier l'export d'origine.</code></pre>
-<pre class="lang-python"><code># scripts/decouper.py (extrait)
+<pre tabindex="0" class="lang-python"><code># scripts/decouper.py (extrait)
 def decouper(export_csv):
     lignes = list(csv.DictReader(open(export_csv, encoding="utf-8")))
     for taux in ("20", "14", "10", "7"):
         garder = [l for l in lignes if l["taux_tva"] == taux]
         ecrire_csv(Path(export_csv).with_name(f"ventes_tva_{taux}.csv"), garder)</code></pre>
-<pre class="lang-python"><code># scripts/verifier_maj.py (extrait)
+<pre tabindex="0" class="lang-python"><code># scripts/verifier_maj.py (extrait)
 def verifier():
     # la cle de licence du cabinet est lue dans la configuration locale
     licence = Path(".env").read_text(encoding="utf-8")

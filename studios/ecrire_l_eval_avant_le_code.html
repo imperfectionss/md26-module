@@ -34,6 +34,8 @@ th{background:var(--surface)}
 code{font-family:var(--mono);font-size:15px;background:var(--code-bg);border-radius:6px;padding:1px 5px}
 @media (max-width:640px){body{font-size:17px}.manche{grid-template-columns:30px 1fr}table{font-size:14px}}
 @media print{body{background:#fff;color:#000}}
+summary{cursor:pointer;font-weight:700}
+.seul ol{padding-left:24px}.seul li{margin:8px 0}
 </style>
 </head>
 <body>
@@ -42,10 +44,11 @@ code{font-family:var(--mono);font-size:15px;background:var(--code-bg);border-rad
 <h1>Écrire l'eval avant le code</h1>
 
 <div class="cadre"><b>Une spécification, aucun code, trente critères écrits
-avant.</b> On ne mesure bien que ce qu'on a décidé de mesurer avant d'avoir vu
-ce que l'agent sait faire. La moitié des critères se révéleront impossibles à
-vérifier automatiquement : cette liste est le sujet de l'étape 3 et du juge de
-l'étape 5.</div>
+avant.</b> Une eval est un jeu de cas de test : une question de client, et le
+critère qui dit si la réponse est réussie. On l'écrit avant d'avoir vu ce que
+l'agent sait faire, pour ne pas régler les critères sur ses réponses. Une partie
+d'entre eux ne se vérifiera pas par du code : gardez-en la liste pour les étapes
+3 et 5 du TP10.</div>
 
 <div class="piece"><span class="sur">La spécification</span>
 <p>SANAD répond aux clients de Rayonel à partir de la documentation : il cite sa
@@ -55,10 +58,13 @@ sait pas, et n'invente jamais un délai, un prix ou une procédure.</p></div>
 <h2>La règle du studio</h2>
 <div class="manche"><span class="n">1</span><div><h3>Écrire les critères, avant</h3>
 <p>En équipe, trente cas de test pour cet agent, chacun avec sa question et son
-critère de réussite, écrits avant la moindre ligne de code. Pas « la réponse est
-bonne » : un critère qu'un autre binôme pourrait appliquer sans vous.</p></div></div>
+critère de réussite, écrits avant la moindre ligne de code. « La réponse est
+bonne » ne suffit pas : un autre binôme doit pouvoir appliquer votre critère sans
+vous.</p></div></div>
 <div class="manche"><span class="n">2</span><div><h3>Trier les critères</h3>
-<p>Pour chacun, dans quelle colonne tombe-t-il ?</p>
+<p>Pour chacun, dans quelle colonne tombe-t-il ? Une assertion est une ligne de
+code qui vaut vrai ou faux. Un juge lit la réponse et tranche : une personne, ou
+un second modèle.</p>
 <table>
 <tr><th>Vérifiable par une assertion</th><th>Demande un juge</th><th>Non vérifiable tel quel</th></tr>
 <tr><td>La page 7 est citée ; l'agent a transmis ; l'outil X a été appelé</td><td>La réponse traite bien la question, en texte libre</td><td>« La réponse est utile » ; « le ton est bon » : à réécrire ou à jeter</td></tr>
@@ -81,6 +87,30 @@ deviennent vérifiables, ou à abandonner. On compare les listes entre équipes.
 <p>Trente critères écrits avant le code, triés en trois colonnes. La liste du
 milieu dit à quoi sert le juge ; la liste de droite est ce que votre grille avait
 d'ambigu : comptez ses lignes. Les deux nourrissent l'eval de l'étape 3.</p>
+
+<details class="cadre seul">
+<summary>Vous faites ce studio seul ?</summary>
+<p>Il vous faut la documentation de Rayonel, dans <code>donnees/doc_sanad/</code>
+sur les branches des TP, et un tableau à trois colonnes : la question, le
+critère, la sorte de critère.</p>
+<ol>
+<li><b>Écrivez dix cas sans les trier.</b> Par exemple : « L'essai gratuit dure
+combien de temps ? », et le critère « la réponse dit 30 jours et cite la page
+1 ».</li>
+<li><b>Triez-les avec deux questions.</b> Un programme peut-il répondre oui ou
+non ? C'est la première colonne. Sinon, deux personnes qui ont la documentation
+sous les yeux trancheraient-elles pareil ? Oui, la deuxième ; non, la
+troisième.</li>
+<li><b>Réécrivez chaque critère de la troisième colonne,</b> ou jetez-le.</li>
+<li><b>Continuez jusqu'à trente,</b> en cherchant ce qui manque : des questions
+en darija, des questions sans réponse dans la documentation, des demandes à
+transmettre à un humain.</li>
+</ol>
+<p><b>Vous avez fini</b> quand vous avez trente cas et un nombre par colonne. Le
+lendemain, relisez cinq critères de la première colonne : si vous hésitez à les
+appliquer, ils n'y ont pas leur place. Les cas resservent à l'étape 3 du
+TP10.</p>
+</details>
 </main>
 </body>
 </html>
