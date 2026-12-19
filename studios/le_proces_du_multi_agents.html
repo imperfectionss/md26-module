@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Le procès du multi-agents</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--fond:#F4F7FA;--surface:#fff;--ink:#0E1621;--ink2:#41566B;--muted:#56687A;--ligne:#DDE4EB;
+  --accent:#1266D6;--n-ink:#0B4EA8;--att:#8A4F00;--att-bg:#FFF1DB;--ok:#146B3B;--ok-bg:#E3F2E9;
+  --code-bg:#EEF2F6;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fond:#111418;--surface:#1A1F25;
+  --ink:#F2F5F8;--ink2:#B9C6D2;--muted:#8A99A8;--ligne:#2C343D;--accent:#4C8FEA;--n-ink:#9CC2F7;--att:#F2B866;
+  --att-bg:#3A2A12;--ok:#6BD39A;--ok-bg:#12301F;--code-bg:#232A32}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--ink);
+  font:19px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:24px 16px 48px}
+.sur{font:600 13px/1.3 var(--mono);letter-spacing:.06em;color:var(--muted)}
+h1{font-size:30px;margin:4px 0 4px}
+h2{font-size:23px;margin:28px 0 8px}
+.cadre{background:var(--att-bg);color:var(--ink);border-left:4px solid var(--att);border-radius:12px;
+  padding:14px 16px;margin:14px 0 22px}
+.cadre b{color:var(--att)}
+.piece{background:var(--surface);border:1px solid var(--ligne);border-radius:12px;padding:14px 16px;margin:14px 0}
+.piece .sur{margin-bottom:6px}
+.manche{display:grid;grid-template-columns:40px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--ligne)}
+.manche:last-child{border-bottom:0}.manche .n{font:700 16px/1 var(--mono);color:var(--n-ink);
+  background:var(--code-bg);border-radius:9px;height:32px;display:flex;align-items:center;justify-content:center}
+.manche h3{margin:0 0 3px;font-size:18px}.manche p{margin:0}
+table{border-collapse:collapse;width:100%;font-size:16px;margin-top:10px}
+th,td{border:1px solid var(--ligne);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface)}
+code{font-family:var(--mono);font-size:15px;background:var(--code-bg);border-radius:6px;padding:1px 5px}
+pre{background:var(--code-bg);border-radius:10px;padding:12px 14px;overflow:auto;font-family:var(--mono);font-size:15px}
+@media (max-width:640px){body{font-size:17px}.manche{grid-template-columns:30px 1fr}table{font-size:14px}}
+@media print{body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<main>
+<div class="sur">MD-26 · bloc 8 · studio</div>
+<h1>Le procès du multi-agents</h1>
+
+<div class="cadre"><b>Un cahier des charges réel.</b> Une équipe défend
+plusieurs agents, une autre défend l'agent unique, un jury tranche sur les
+chiffres, pas sur les goûts. Le calcul du jury est celui de l'étape 1 du TP :
+combien de tokens un seul agent demanderait-il, et tiennent-ils dans la
+fenêtre ?</div>
+
+<div class="piece"><div class="sur">La pièce à conviction : le cahier des charges</div>
+<p>Rayonel veut un assistant qui, chaque lundi matin, lit les tickets de support
+de la semaine, les classe par thème, repère les trois problèmes qui reviennent
+le plus, et rédige une note d'une page pour l'équipe produit. La semaine type :
+environ 300 tickets, 400 tokens chacun.</p></div>
+
+<h2>La règle du procès</h2>
+<div class="manche"><span class="n">1</span><div><h3>La défense du multi-agents</h3>
+<p>Dire quel découpage, et pourquoi la fenêtre l'impose. Un superviseur, et
+quels exécutants ? Montrer que la matière ne tient pas dans un seul contexte, et
+que le découpage choisi fait tenir chaque part.</p></div></div>
+<div class="manche"><span class="n">2</span><div><h3>La défense de l'agent unique</h3>
+<p>Chiffrer la matière, et chercher le moyen de la réduire avant de découper :
+échantillonner, filtrer, pré-agréger en code, ou traiter par lots avec un état
+accumulé (§11.2.1). Montrer que ces options sont moins chères et plus
+prévisibles qu'un second agent.</p></div></div>
+<div class="manche"><span class="n">3</span><div><h3>Le jury tranche sur les chiffres</h3>
+<p>Le jury fait le calcul, au tableau, et rend un verdict motivé. Pas
+d'impression, un nombre.</p></div></div>
+
+<h2>Le calcul du jury</h2>
+<pre>300 tickets x 400 tokens        = 120 000 tokens de matière
++ prompt système et outils      =   3 000
++ historique de raisonnement    =  20 000
+                                ----------
+                                  143 000 tokens</pre>
+<p>Une fenêtre utile de 16 000 tokens ne tient pas 143 000. Mais avant de
+découper en agents : un filtre en code qui ne garde que les tickets ouverts de
+la semaine, ou un pré-comptage des thèmes, ramène souvent la matière sous la
+fenêtre. Le multi-agents arrive en troisième position, pas en première.</p>
+
+<h2>Le verdict, et l'arbre de décision</h2>
+<table>
+<tr><th>La matière</th><th>Le verdict</th></tr>
+<tr><td>Tient dans la fenêtre</td><td>Un seul agent. Le multi-agents coûte des tokens, de la latence et une classe d'échecs en plus, pour rien.</td></tr>
+<tr><td>Ne tient pas, mais se réduit en code</td><td>Réduire d'abord. Échantillonner, filtrer, pré-agréger.</td></tr>
+<tr><td>Ne tient pas, ne se réduit pas, mais se traite en plusieurs passes</td><td>Traiter par lots, avec un état accumulé.</td></tr>
+<tr><td>Aucune des deux options ne suffit</td><td>Alors, découper : un superviseur et des exécutants, chacun avec son contrat d'interface.</td></tr>
+</table>
+
+<h2>Ce que vous en sortez</h2>
+<p>L'arbre de décision de l'étape 1, appliqué à votre jeu de tâches : pour
+chacune, combien de tokens un seul agent demanderait, et de quel côté de la
+fenêtre ce nombre tombe. Une conclusion qui dit « un seul agent suffit » est une
+conclusion complète.</p>
+</main>
+</body>
+</html>

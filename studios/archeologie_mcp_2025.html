@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Archéologie de spécification</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--fond:#F4F7FA;--surface:#fff;--ink:#0E1621;--ink2:#41566B;--muted:#56687A;--ligne:#DDE4EB;
+  --accent:#1266D6;--n-ink:#0B4EA8;--att:#8A4F00;--att-bg:#FFF1DB;--code-bg:#EEF2F6;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fond:#111418;--surface:#1A1F25;
+  --ink:#F2F5F8;--ink2:#B9C6D2;--muted:#8A99A8;--ligne:#2C343D;--accent:#4C8FEA;--n-ink:#9CC2F7;--att:#F2B866;
+  --att-bg:#3A2A12;--code-bg:#232A32}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--ink);
+  font:19px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:24px 16px 48px}
+.sur{font:600 13px/1.3 var(--mono);letter-spacing:.06em;color:var(--muted)}
+h1{font-size:30px;margin:4px 0 4px}
+.cadre{background:var(--att-bg);color:var(--ink);border-left:4px solid var(--att);border-radius:12px;
+  padding:14px 16px;margin:14px 0 22px}
+.cadre b{color:var(--att)}
+.support{background:var(--surface);border:1px solid var(--ligne);border-radius:16px;padding:22px 22px 8px}
+.support header{border-bottom:1px solid var(--ligne);padding-bottom:12px;margin-bottom:8px}
+.support h2{font-size:24px;margin:0}
+.date{color:var(--muted);font-size:16px;margin:4px 0 0}
+.passage{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--ligne)}
+.passage:last-child{border-bottom:0}
+.n{font:700 17px/1 var(--mono);color:var(--n-ink);background:var(--code-bg);border-radius:10px;
+  height:36px;display:flex;align-items:center;justify-content:center}
+.passage>div{min-width:0}
+.passage h3{margin:0 0 4px;font-size:19px}
+.passage p{margin:0 0 6px}
+pre{background:var(--code-bg);border-radius:10px;padding:12px 14px;overflow-x:auto;margin:6px 0 8px;line-height:1.45}
+code{font-family:var(--mono);font-size:15.5px;font-variant-ligatures:none}
+p code{background:var(--code-bg);border-radius:6px;padding:1px 5px;overflow-wrap:anywhere}
+.consigne{margin:22px 0 0}
+.consigne h2{font-size:22px;margin:0 0 6px}
+table{border-collapse:collapse;width:100%;font-size:17px;margin-top:8px}
+th,td{border:1px solid var(--ligne);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface)}
+@media (max-width:640px){body{font-size:17px}.passage{grid-template-columns:34px 1fr}
+  table{font-size:15px}}
+@media print{body{background:#fff;color:#000}.support{border:0;padding:0}}
+</style>
+</head>
+<body>
+<main>
+<div class="sur">MD-26 · bloc 4 · studio</div>
+<h1>Archéologie de spécification</h1>
+
+<div class="cadre"><b>Un support daté de septembre 2025, projeté tel quel.</b>
+Il décrit la révision de MCP du 18 juin 2025. Plusieurs de ses passages sont
+faux aujourd'hui, et un l'était déjà le jour où il a été écrit. La révision en
+vigueur, celle du 28 juillet 2026, et son journal de modifications en main :
+pour chaque passage numéroté, vrai ou faux aujourd'hui, et ce qu'il casserait
+dans du code écrit en le suivant.</div>
+
+<article class="support">
+<header>
+<h2>MCP en pratique</h2>
+<p class="date">Support de cours, septembre 2025. Révision de la spécification : 2025-06-18.
+SDK Python : mcp 1.x.</p>
+</header>
+
+<section class="passage"><div class="n">1</div><div>
+<h3>Les rôles</h3>
+<p>MCP relie une application hôte à des serveurs. L'hôte crée un client par
+serveur. Chaque serveur expose trois primitives : des tools, que le modèle
+choisit, des resources, que l'application choisit, et des prompts, que
+l'utilisateur choisit. Les messages suivent JSON-RPC 2.0.</p>
+</div></section>
+
+<section class="passage"><div class="n">2</div><div>
+<h3>La poignée de main</h3>
+<p>Une connexion commence toujours par une poignée de main. Le client envoie
+<code>initialize</code>, avec la version du protocole qu'il parle, ses
+capacités et son nom. Le serveur répond avec les siens, puis le client confirme
+par <code>notifications/initialized</code>. La version et les capacités se
+négocient une fois, pour toute la connexion.</p>
+<pre tabindex="0"><code>{"jsonrpc": "2.0", "id": 1, "method": "initialize",
+ "params": {"protocolVersion": "2025-06-18",
+            "capabilities": {"roots": {"listChanged": true}, "sampling": {}},
+            "clientInfo": {"name": "mon-hote", "version": "1.0"}}}</code></pre>
+</div></section>
+
+<section class="passage"><div class="n">3</div><div>
+<h3>Vérifier la connexion</h3>
+<p>Pour savoir si un serveur est toujours là, le client lui envoie
+<code>ping</code> de temps en temps. Un serveur qui ne répond plus est
+considéré comme arrêté.</p>
+</div></section>
+
+<section class="passage"><div class="n">4</div><div>
+<h3>Le transport local</h3>
+<p>En local, l'hôte lance le serveur comme un programme. Le serveur lit un
+message JSON par ligne sur son entrée standard, et écrit ses réponses sur sa
+sortie standard. Son journal va sur la sortie d'erreur, jamais sur la sortie
+standard.</p>
+</div></section>
+
+<section class="passage"><div class="n">5</div><div>
+<h3>Le transport distant</h3>
+<p>À distance, ce support utilise le transport HTTP+SSE. Le transport
+Streamable HTTP, plus récent, s'utilise de la même façon.</p>
+</div></section>
+
+<section class="passage"><div class="n">6</div><div>
+<h3>Les sessions</h3>
+<p>Avec Streamable HTTP, le serveur attribue une session dans sa réponse à
+<code>initialize</code>, par l'en-tête <code>Mcp-Session-Id</code>, et le
+client le renvoie à chaque requête. Le serveur peut ainsi garder l'état de
+chaque client entre deux appels : un panier, une recherche en cours.</p>
+</div></section>
+
+<section class="passage"><div class="n">7</div><div>
+<h3>Le flux du serveur</h3>
+<p>Le client ouvre aussi un flux par une requête GET, sur lequel le serveur lui
+envoie ses notifications et ses propres requêtes. Si le flux coupe, le client
+reprend où il en était, avec l'en-tête <code>Last-Event-ID</code>.</p>
+</div></section>
+
+<section class="passage"><div class="n">8</div><div>
+<h3>Écrire un serveur</h3>
+<p>Avec le SDK Python, un serveur tient en dix lignes. Le schéma d'arguments
+vient des annotations de type, la description de la docstring.</p>
+<pre tabindex="0"><code>from mcp.server.fastmcp import FastMCP
+
+mcp = FastMCP("meteo")
+
+@mcp.tool()
+def prevision(ville: str) -> str:
+    """Rend la prevision du jour pour une ville."""
+    return f"{ville} : ensoleille, 24 degres"
+
+if __name__ == "__main__":
+    mcp.run(transport="sse")      # ou transport="stdio"</code></pre>
+</div></section>
+
+<section class="passage"><div class="n">9</div><div>
+<h3>Garder un état</h3>
+<p>Un serveur qui doit se souvenir d'un appel à l'autre range son état par
+session, de son côté : le client n'a rien à transmettre.</p>
+</div></section>
+
+<section class="passage"><div class="n">10</div><div>
+<h3>La liste des outils</h3>
+<p>La liste des outils peut dépendre de la connexion : un serveur montre à
+chaque client les outils que ses droits autorisent. L'ordre de la liste n'a
+pas d'importance.</p>
+</div></section>
+
+<section class="passage"><div class="n">11</div><div>
+<h3>Écrire un client</h3>
+<pre tabindex="0"><code>from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+
+async def lister():
+    serveur = StdioServerParameters(command="python", args=["serveur.py"])
+    async with stdio_client(serveur) as (lecture, ecriture):
+        async with ClientSession(lecture, ecriture) as session:
+            await session.initialize()
+            outils = await session.list_tools()
+            for t in outils.tools:
+                print(t.name, t.inputSchema)</code></pre>
+</div></section>
+
+<section class="passage"><div class="n">12</div><div>
+<h3>Ce que le serveur demande au client</h3>
+<p>Le serveur peut, à tout moment, envoyer une requête au client :
+<code>roots/list</code> pour connaître les dossiers ouverts,
+<code>sampling/createMessage</code> pour faire appeler le modèle de l'hôte,
+<code>elicitation/create</code> pour poser une question à l'utilisateur.</p>
+</div></section>
+
+<section class="passage"><div class="n">13</div><div>
+<h3>Le journal</h3>
+<p>Le client règle une fois pour toutes le niveau de journal du serveur, par
+<code>logging/setLevel</code>. Le serveur lui envoie ensuite ses lignes par
+<code>notifications/message</code>.</p>
+</div></section>
+
+<section class="passage"><div class="n">14</div><div>
+<h3>Suivre une resource</h3>
+<p>Pour être prévenu quand une resource change, le client s'y abonne par
+<code>resources/subscribe</code>.</p>
+</div></section>
+
+<section class="passage"><div class="n">15</div><div>
+<h3>Les erreurs</h3>
+<p>Une resource introuvable rend l'erreur JSON-RPC <code>-32002</code>. Un
+outil qui échoue rend un résultat marqué <code>isError</code>, avec un message
+que le modèle lit pour se corriger. Des arguments qui ne respectent pas le
+schéma rendent une erreur JSON-RPC, que le modèle ne voit pas.</p>
+</div></section>
+
+<section class="passage"><div class="n">16</div><div>
+<h3>Les descriptions</h3>
+<p>Le modèle choisit un outil sur son nom, sa description et son schéma.
+Écrivez la description comme une documentation : ce que l'outil fait, quand
+s'en servir, ce qu'il rend.</p>
+</div></section>
+</article>
+
+<section class="consigne">
+<h2>La fiche de migration</h2>
+<p>Une ligne par passage. Un passage peut être vrai, faux, ou faux en partie.</p>
+<table>
+<thead><tr><th>Passage</th><th>Ce que dit la révision en vigueur, et où</th><th>Ce que ça casse dans du code de 2025</th></tr></thead>
+<tbody><tr><td>2</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></tbody>
+</table>
+<p>Lisez la date de chaque page que vous ouvrez. Un support écrit sur la
+révision de juin 2025 a deux révisions de retard : celle du 25 novembre 2025 a
+son propre journal.</p>
+</section>
+</main>
+</body>
+</html>

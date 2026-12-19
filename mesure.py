@@ -676,7 +676,7 @@ def afficher(resultat: Resultat, nom_agent: str, nom_taches: str,
     if ecart > 0.15:
         print(f"  L'ecart entre les deux premiers taux est de "
               f"{ecart * 100:.0f} points.")
-        print("  C'est le sujet du chapitre 13. Annoncez le second a Kounach.")
+        print("  C'est le sujet du chapitre 13. Annoncez le second a Rayonel.")
         print()
 
     for avertissement in resultat.avertissements():

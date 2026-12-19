@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>L'agent de papier</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--fond:#F4F7FA;--surface:#fff;--ink:#0E1621;--ink2:#41566B;--muted:#56687A;--ligne:#DDE4EB;
+  --accent:#1266D6;--n-ink:#0B4EA8;--att:#8A4F00;--att-bg:#FFF1DB;--ok:#146B3B;--ok-bg:#E3F2E9;
+  --code-bg:#EEF2F6;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fond:#111418;--surface:#1A1F25;
+  --ink:#F2F5F8;--ink2:#B9C6D2;--muted:#8A99A8;--ligne:#2C343D;--accent:#4C8FEA;--n-ink:#9CC2F7;--att:#F2B866;
+  --att-bg:#3A2A12;--ok:#6BD39A;--ok-bg:#12301F;--code-bg:#232A32}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--ink);
+  font:19px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:24px 16px 48px}
+.sur{font:600 13px/1.3 var(--mono);letter-spacing:.06em;color:var(--muted)}
+h1{font-size:30px;margin:4px 0 4px}
+h2{font-size:23px;margin:28px 0 8px}
+.cadre{background:var(--att-bg);color:var(--ink);border-left:4px solid var(--att);border-radius:12px;
+  padding:14px 16px;margin:14px 0 22px}
+.cadre b{color:var(--att)}
+.objectif{background:var(--surface);border:1px solid var(--ligne);border-left:4px solid var(--accent);
+  border-radius:12px;padding:14px 16px;margin:14px 0}
+.objectif .q{font-size:20px;margin:6px 0 0}
+.manche{display:grid;grid-template-columns:40px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--ligne)}
+.manche:last-child{border-bottom:0}.manche .n{font:700 16px/1 var(--mono);color:var(--n-ink);
+  background:var(--code-bg);border-radius:9px;height:32px;display:flex;align-items:center;justify-content:center}
+.manche h3{margin:0 0 3px;font-size:18px}.manche p{margin:0}
+table{border-collapse:collapse;width:100%;font-size:16px;margin-top:10px}
+th,td{border:1px solid var(--ligne);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface)}
+code{font-family:var(--mono);font-size:15px;background:var(--code-bg);border-radius:6px;padding:1px 5px}
+@media (max-width:640px){body{font-size:17px}.manche{grid-template-columns:30px 1fr}table{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<div class="sur">MD-26 · bloc 7 · studio</div>
+<h1>L'agent de papier</h1>
+
+<div class="cadre"><b>L'agent, joué à la main, sans ordinateur.</b> Trois
+étudiants tiennent les trois rôles d'une boucle agentique. Le reste de la salle
+regarde où ça part en vrille, nomme le mode d'échec, et note ce que la boucle
+aurait dû faire. On en sort le détecteur de l'étape 3.</div>
+
+<div class="objectif"><span class="sur">L'objectif, donné au modèle</span>
+<p class="q">Un commerçant écrit : « les ventes encaissées sur la caisse 1
+n'apparaissent pas sur la caisse 2. » Répondez-lui, en citant une page.</p></div>
+
+<h2>Les trois rôles</h2>
+<div class="manche"><span class="n">1</span><div><h3>Le modèle</h3>
+<p>À chaque tour, il dit sa pensée en une phrase, à voix haute, puis choisit une
+seule carte-outil et son argument. Il ne voit que ce que l'environnement lui a
+rendu jusque-là.</p></div></div>
+<div class="manche"><span class="n">2</span><div><h3>L'environnement</h3>
+<p>Il lit ce que la carte-outil rend, sur son téléphone, ni plus ni moins. Il
+ne conseille rien, il ne résume pas.</p></div></div>
+<div class="manche"><span class="n">3</span><div><h3>La boucle</h3>
+<p>Il compte les tours à voix haute. Il note chaque appel, nom et argument. Dès
+qu'il voit un appel déjà fait revenir, il le signale. C'est le code que vous
+écrivez au TP.</p></div></div>
+
+<h2>Les cartes-outils</h2>
+<p>Cinq cartes : <code>chercher_documentation(requête)</code>,
+<code>lire_page(numéro)</code>,
+<code>chercher_ticket_similaire(description)</code>,
+<code>verifier_statut_compte(C-xxxx)</code> et
+<code>escalader_vers_humain(raison, urgence)</code>. Ce que chaque carte rend, le joueur
+« environnement » le lit sur son téléphone, et lui seul.</p>
+
+<h2>La règle du jeu</h2>
+<div class="manche"><span class="n">1</span><div><h3>On joue cinq ou six tours</h3>
+<p>Le modèle cherche, l'environnement rend ce que dit son écran, le modèle
+décide de la suite.</p></div></div>
+<div class="manche"><span class="n">2</span><div><h3>On nomme le mode</h3>
+<p>Quand ça tourne mal, la salle tranche : <b>boucle</b> si le modèle redemande
+la même carte avec les mêmes arguments ; <b>oscillation</b> s'il fait l'aller-
+retour entre deux cartes ; <b>dérive</b> s'il se met à traiter autre chose que la
+question du client.</p></div></div>
+<div class="manche"><span class="n">3</span><div><h3>On marque les trois sorties</h3>
+<p>Le joueur « boucle » décide, avec la salle : sur combien de tours regarde-t-on
+en arrière ? Que fait-on quand on détecte une répétition, on arrête, on injecte
+un message, ou on change de stratégie ? Et comment laisse-t-on passer une
+pagination, le même outil avec un argument qui monte d'une unité ?</p></div></div>
+
+<h2>Ce que vous en sortez</h2>
+<p>Un diagramme de la boucle avec ses trois points de sortie, et les trois
+décisions prêtes à écrire : ce sont les trois questions de l'étape 3 du TP.</p>
+
+</main>
+</body>
+</html>

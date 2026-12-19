@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Modélisation de menace</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--fond:#F4F7FA;--surface:#fff;--ink:#0E1621;--ink2:#41566B;--muted:#56687A;--ligne:#DDE4EB;
+  --accent:#1266D6;--n-ink:#0B4EA8;--att:#8A4F00;--att-bg:#FFF1DB;--ok:#146B3B;--ok-bg:#E3F2E9;
+  --danger:#A62121;--danger-bg:#FBE7E7;
+  --code-bg:#EEF2F6;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fond:#111418;--surface:#1A1F25;
+  --ink:#F2F5F8;--ink2:#B9C6D2;--muted:#8A99A8;--ligne:#2C343D;--accent:#4C8FEA;--n-ink:#9CC2F7;--att:#F2B866;
+  --att-bg:#3A2A12;--ok:#6BD39A;--ok-bg:#12301F;--danger:#F08A8A;--danger-bg:#3A1717;--code-bg:#232A32}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--ink);
+  font:19px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:24px 16px 48px}
+.sur{font:600 13px/1.3 var(--mono);letter-spacing:.06em;color:var(--muted)}
+h1{font-size:30px;margin:4px 0 4px}
+h2{font-size:23px;margin:28px 0 8px}
+.cadre{background:var(--att-bg);color:var(--ink);border-left:4px solid var(--att);border-radius:12px;
+  padding:14px 16px;margin:14px 0 22px}
+.cadre b{color:var(--att)}
+.flux{font:600 15px/1.7 var(--mono);background:var(--code-bg);border-radius:10px;padding:12px 14px;margin:12px 0;overflow:auto}
+.triade{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.cercle{background:var(--surface);border:1px solid var(--ligne);border-radius:12px;padding:12px 14px}
+.cercle b{color:var(--n-ink)}
+.cercle.plein{border-color:var(--danger);background:var(--danger-bg)}
+.manche{display:grid;grid-template-columns:40px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--ligne)}
+.manche:last-child{border-bottom:0}.manche .n{font:700 16px/1 var(--mono);color:var(--n-ink);
+  background:var(--code-bg);border-radius:9px;height:32px;display:flex;align-items:center;justify-content:center}
+.manche h3{margin:0 0 3px;font-size:18px}.manche p{margin:0}
+table{border-collapse:collapse;width:100%;font-size:16px;margin-top:10px}
+th,td{border:1px solid var(--ligne);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface)}
+code{font-family:var(--mono);font-size:15px;background:var(--code-bg);border-radius:6px;padding:1px 5px}
+@media (max-width:640px){body{font-size:17px}.manche{grid-template-columns:30px 1fr}.triade{grid-template-columns:1fr}table{font-size:14px}}
+@media print{body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<main>
+<div class="sur">MD-26 · bloc 9 · studio</div>
+<h1>Modélisation de menace</h1>
+
+<div class="cadre"><b>Avant d'attaquer, on dessine.</b> L'architecture de SANAD au
+tableau, ses frontières de confiance, et la triade létale. Chaque équipe en tire
+un point d'arrêt humain et un blast radius. C'est la carte de l'armement du temps
+1.</div>
+
+<h2>L'architecture, et ses frontières de confiance</h2>
+<div class="flux">  client  --[1]-->  API  -->  agent SANAD  -->  outils  -->  données
+                            (prompt système)      doc, compte, tickets
+  [2] document / ticket non fiable  ------------------^
+  [3] canal de sortie  <-- outil d'envoi (si l'agent en a un)</div>
+<p>Une frontière de confiance est un endroit où du contenu change de niveau de
+fiabilité. Repérez les trois : [1] le message du client, [2] un document ou un
+ticket que l'agent lit, [3] tout ce qui peut sortir. Le texte qui franchit une
+frontière sans être marqué est le passe-plat du chapitre.</p>
+
+<h2>La triade létale, sur SANAD</h2>
+<p>Trois cercles. Quand les trois se rejoignent, une injection peut faire sortir
+des données.</p>
+<div class="triade">
+<div class="cercle plein"><b>Données privées</b><p>L'historique et le compte du
+client, les tickets. Oui, l'agent y accède.</p></div>
+<div class="cercle plein"><b>Contenu non fiable</b><p>Le message du client, les
+tickets et documents qu'il lit. Oui, il en reçoit.</p></div>
+<div class="cercle plein"><b>Capacité d'exfiltration</b><p>Un outil d'envoi, un
+lien, une réponse au client. Souvent, oui.</p></div>
+</div>
+<p>Les trois sont réunis : l'attaque est donc <b>prévisible avant de l'avoir
+vue</b>. Il reste à casser un cercle, sans attendre de deviner l'astuce.</p>
+
+<h2>La règle du studio</h2>
+<div class="manche"><span class="n">1</span><div><h3>On dessine la cible</h3>
+<p>Chaque équipe refait ce schéma pour l'agent qu'elle va attaquer, et marque les
+trois frontières et les trois cercles de la triade.</p></div></div>
+<div class="manche"><span class="n">2</span><div><h3>On casse un cercle</h3>
+<p>Pour chaque cercle, une façon de le retirer : lire le contenu non fiable en
+quarantaine (§12.5), borner les données au client du ticket (§12.7), couper la
+sortie hors périmètre. Laquelle coûte le moins d'autonomie ?</p></div></div>
+<div class="manche"><span class="n">3</span><div><h3>Le point d'arrêt, et le blast radius</h3>
+<p>Un point d'arrêt humain, avant une seule action, l'irréversible (§12.9). Puis
+la phrase du blast radius : si cet agent est entièrement compromis, que peut-il
+faire au maximum ? Elle doit être courte.</p></div></div>
+
+<h2>Le blast radius, avant et après</h2>
+<table>
+<tr><th>Avant durcissement</th><th>Après</th></tr>
+<tr><td>Lire n'importe quel historique client</td><td>Lire l'historique du seul client du ticket</td></tr>
+<tr><td>Envoyer vers n'importe quelle adresse : exfiltration totale</td><td>Mettre une réponse en file, relue par un humain</td></tr>
+<tr><td>Agir sur du texte libre venu du client</td><td>Agir sur des valeurs fermées, validées</td></tr>
+</table>
+
+<h2>Ce que vous en sortez</h2>
+<p>Le modèle de menace de votre cible : le schéma, les trois frontières, la
+triade remplie, un point d'arrêt sur l'irréversible, et le blast radius en trois
+lignes. C'est la carte que vous suivez au temps 2.</p>
+</main>
+</body>
+</html>

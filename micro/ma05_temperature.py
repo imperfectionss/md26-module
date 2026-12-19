@@ -6,7 +6,7 @@ reponses distinctes ?
 
     python micro/ma05_temperature.py
 
-Changez une seule ligne, si vous voulez : FOURNISSEUR = "nvidia", ou le nom
+Changez une seule ligne, si vous voulez : FOURNISSEUR = "cloudflare", ou le nom
 de votre secours dans .env, pour comparer deux fournisseurs du meme modele.
 Dix appels. Sortie, dans observations/b05.md : un nombre entre 1 et 10, la
 date, le fournisseur et ce que vous en concluez pour vos futurs tests.
@@ -25,7 +25,7 @@ from client_llm import Client, charger_env  # noqa: E402
 
 FOURNISSEUR = None        # None : votre principal, celui de FOURNISSEUR_PRINCIPAL
 APPELS = 10
-QUESTION = ("Un client de Kounach, un logiciel de caisse, a été prélevé deux fois ce mois-ci. "
+QUESTION = ("Un client de Rayonel, un logiciel de caisse, a été prélevé deux fois ce mois-ci. "
             "Écris-lui, en trois phrases, un message d'excuse qui explique ce qui va se passer.")
 
 

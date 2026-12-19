@@ -24,7 +24,7 @@ from client_llm import Client, charger_env  # noqa: E402
 
 JOURNAL = None            # la ligne a changer : Path("journal/ma06.jsonl")
 FOURNISSEUR = None        # None : votre principal ; le nom de votre secours s'il ne repond pas
-SYSTEME = ("Tu es SANAD, l'assistant du support de Kounach, un logiciel de caisse. "
+SYSTEME = ("Tu es SANAD, l'assistant du support de Rayonel, un logiciel de caisse. "
            "Réponds en deux phrases au plus.")
 QUESTIONS = [
     "Bonjour, je n'arrive plus à imprimer mes tickets de caisse depuis ce matin.",

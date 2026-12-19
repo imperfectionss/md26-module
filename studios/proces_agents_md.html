@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Le procès de l'AGENTS.md</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--fond:#F4F7FA;--surface:#fff;--ink:#0E1621;--ink2:#41566B;--muted:#56687A;--ligne:#DDE4EB;
+  --accent:#1266D6;--n-ink:#0B4EA8;--att:#8A4F00;--att-bg:#FFF1DB;--ok:#146B3B;--ok-bg:#E3F2E9;
+  --mal:#A3222F;--mal-bg:#FBE7E9;--code-bg:#EEF2F6;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fond:#111418;--surface:#1A1F25;
+  --ink:#F2F5F8;--ink2:#B9C6D2;--muted:#8A99A8;--ligne:#2C343D;--accent:#4C8FEA;--n-ink:#9CC2F7;--att:#F2B866;
+  --att-bg:#3A2A12;--ok:#6BD39A;--ok-bg:#12301F;--mal:#F0939A;--mal-bg:#3A1C24;--code-bg:#232A32}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--ink);
+  font:19px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:24px 16px 48px}
+.sur{font:600 13px/1.3 var(--mono);letter-spacing:.06em;color:var(--muted)}
+h1{font-size:30px;margin:4px 0 4px}
+h2{font-size:23px;margin:30px 0 8px}
+.cadre{background:var(--att-bg);color:var(--ink);border-left:4px solid var(--att);border-radius:12px;
+  padding:14px 16px;margin:14px 0 22px}
+.cadre b{color:var(--att)}
+.manche{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--ligne)}
+.manche:last-child{border-bottom:0}
+.n{font:700 17px/1 var(--mono);color:var(--n-ink);background:var(--code-bg);border-radius:10px;
+  height:36px;display:flex;align-items:center;justify-content:center}
+.manche>div{min-width:0}.manche h3{margin:0 0 4px;font-size:19px}.manche p{margin:0 0 6px}
+.piece{background:var(--surface);border:1px solid var(--ligne);border-radius:16px;padding:20px 22px;margin:16px 0}
+.piece header{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;border-bottom:1px solid var(--ligne);
+  padding-bottom:10px;margin-bottom:12px}
+.piece h3{font-size:21px;margin:0}
+.piece .meta{color:var(--muted);font:14px/1.3 var(--mono)}
+.piece .long{margin-left:auto;font:700 14px/1 var(--mono);background:var(--code-bg);border-radius:999px;padding:6px 12px}
+.extrait{border-left:3px solid var(--ligne);padding:4px 0 4px 14px;margin:10px 0}
+.extrait.ok{border-color:var(--ok)}.extrait.mal{border-color:var(--mal)}
+.etiq{font:700 11.5px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:999px}
+.etiq.ok{background:var(--ok-bg);color:var(--ok)}.etiq.mal{background:var(--mal-bg);color:var(--mal)}
+.extrait p{margin:6px 0 0;font-size:17px}
+.extrait q{font-family:var(--mono);font-size:15px;font-style:normal}
+q::before{content:"« "}q::after{content:" »"}
+.proces{margin-top:12px;font-size:17px}.proces b{color:var(--att)}
+a{color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:16px;margin-top:10px}
+th,td{border:1px solid var(--ligne);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface)}
+.src{font-size:14px;color:var(--muted);margin-top:18px}
+@media (max-width:640px){body{font-size:17px}.manche{grid-template-columns:34px 1fr}table{font-size:14px}
+  .piece .long{margin-left:0}}
+@media print{body{background:#fff;color:#000}.piece{border:0;padding:0;break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<div class="sur">MD-26 · bloc 5 · studio</div>
+<h1>Le procès de l'AGENTS.md</h1>
+
+<div class="cadre"><b>Quatre fichiers de contexte réels, de dépôts publics,
+projetés tels quels.</b> Chacun passe en procès : une équipe le défend, une
+autre l'attaque. On ne juge pas le projet, on juge le fichier, ligne par
+ligne. Les extraits sont cités tels qu'observés le 3 octobre 2026, au commit
+indiqué.</div>
+
+<h2>La règle</h2>
+
+<div class="manche"><div class="n">1</div><div><h3>La défense</h3>
+<p>Prendre une ligne et dire quelle décision elle change, quel échec elle
+évite. « Le projet est écrit en Rust » ne change aucune décision : l'agent le
+lit dans le code.</p></div></div>
+<div class="manche"><div class="n">2</div><div><h3>L'attaque</h3>
+<p>Chiffrer le coût : combien de lignes, relues à chaque tour. Montrer les
+lignes qui décrivent le projet, ou qui redisent au modèle ce qu'il fait déjà,
+au lieu de dire ce qu'on fait et ce qu'on ne fait jamais ici.</p></div></div>
+<div class="manche"><div class="n">3</div><div><h3>Le verdict</h3>
+<p>La salle garde ou coupe chaque ligne. On compte les lignes gardées sur les
+lignes de départ.</p></div></div>
+
+<h2>Qui gagne</h2>
+<p>L'équipe qui a le mieux <b>chiffré</b> le coût en contexte de ce qu'elle
+gardait ou coupait. Pas celle qui a le plus parlé : celle qui a mis un nombre
+sur chaque ligne.</p>
+
+<h2>Les quatre pièces</h2>
+
+<div class="piece">
+<header><h3>astral-sh / uv</h3><span class="meta">AGENTS.md · gestionnaire de paquets Python, en Rust</span><span class="long">33 lignes</span></header>
+<div class="extrait ok"><span class="etiq ok">change une décision</span>
+<p><q>NEVER perform builds with the release profile, unless asked or reproducing performance issues</q></p></div>
+<div class="extrait ok"><span class="etiq ok">change une décision</span>
+<p><q>AVOID shortening variable names, e.g., use `version` instead of `ver`, and `requires_python` instead of `rp`</q></p></div>
+<p class="proces"><b>Le procès :</b> trente-trois lignes, presque chaque ligne
+une règle. La défense a la tâche facile. L'attaque cherche la seule ligne de
+trop, s'il y en a une.</p>
+</div>
+
+<div class="piece">
+<header><h3>apache / airflow</h3><span class="meta">AGENTS.md · orchestrateur de flux de données</span><span class="long">250 lignes</span></header>
+<div class="extrait ok"><span class="etiq ok">change une décision</span>
+<p><q>Never run pytest, python, or airflow commands directly on the host</q></p></div>
+<div class="extrait ok"><span class="etiq ok">change une décision</span>
+<p><q>Write Dag (title case) in all prose.</q></p></div>
+<p class="proces"><b>Le procès :</b> deux cent cinquante lignes, et de vraies
+pépites dedans. Ces lignes sont bonnes. Reste à savoir si les deux cent
+cinquante méritent d'être relues à chaque tour. Garder les pépites, chiffrer le
+reste.</p>
+</div>
+
+<div class="piece">
+<header><h3>temporalio / temporal</h3><span class="meta">AGENTS.md · plateforme de workflows distribués</span><span class="long">105 lignes</span></header>
+<div class="extrait mal"><span class="etiq mal">coût de contexte</span>
+<p><q>You are an experienced developer working on the temporal project. [...] Your background is in distributed systems, database engines, and scalable platforms.</q></p></div>
+<div class="extrait mal"><span class="etiq mal">coût de contexte</span>
+<p><q>Minimal Output: Aim for fewer than 3 lines of text output [...] per response whenever practical.</q></p></div>
+<p class="proces"><b>Le procès :</b> le fichier s'ouvre sur un jeu de rôle et une
+longue section de ton, puis sur l'arbre des dossiers du projet. L'attaque
+demande : qu'est-ce qu'un bon modèle fait déjà sans qu'on le lui dise à chaque
+tour ?</p>
+</div>
+
+<div class="piece">
+<header><h3>block / goose</h3><span class="meta">AGENTS.md · un des harness du TP, en Rust</span><span class="long">137 lignes</span></header>
+<div class="extrait mal"><span class="etiq mal">décrit le projet</span>
+<p><q>goose is an AI agent framework in Rust with CLI and Electron desktop interfaces.</q></p></div>
+<div class="extrait ok"><span class="etiq ok">change une décision</span>
+<p><q>Do not add new third-party servers to `documentation/static/servers.json`; these contributions are no longer accepted.</q></p></div>
+<p class="proces"><b>Le procès :</b> la première ligne décrit le projet, que
+l'agent lit déjà dans le code. La suite dit de vraies choses qu'on ne fait plus
+ici. Séparer les deux.</p>
+</div>
+
+<h2>Le tableau, à remplir</h2>
+<table>
+<tr><th>Fichier</th><th>Lignes au départ</th><th>Lignes gardées</th><th>La meilleure ligne, et pourquoi</th></tr>
+<tr><td>astral-sh / uv</td><td>33</td><td></td><td></td></tr>
+<tr><td>apache / airflow</td><td>250</td><td></td><td></td></tr>
+<tr><td>temporalio / temporal</td><td>105</td><td></td><td></td></tr>
+<tr><td>block / goose</td><td>137</td><td></td><td></td></tr>
+</table>
+
+<h2>Ce que vous en sortez</h2>
+<p>Le gabarit d'<code>AGENTS.md</code> retenu par la salle est votre point de
+départ à l'étape 1 : les règles de la maison pour le dépôt du module, quarante
+lignes au plus, ce qu'on fait et ce qu'on ne fait jamais ici. Puis vous mesurez
+son effet, trois tâches, trois fois de chaque côté.</p>
+
+<p class="src">Sources, observées le 3 octobre 2026 (fichier <code>AGENTS.md</code> à la racine) :
+<a href="https://github.com/astral-sh/uv/blob/dbf146669c9a/AGENTS.md">astral-sh/uv</a> (commit dbf1466),
+<a href="https://github.com/apache/airflow/blob/d8f4a5727a21/AGENTS.md">apache/airflow</a> (commit d8f4a57),
+<a href="https://github.com/temporalio/temporal/blob/109a38e8ca48/AGENTS.md">temporalio/temporal</a> (commit 109a38e),
+<a href="https://github.com/block/goose/blob/70fe8cbbbc11/AGENTS.md">block/goose</a> (commit 70fe8cb).
+Ces liens pointent la version citée ; les dépôts ont pu changer depuis.</p>
+</main>
+</body>
+</html>
