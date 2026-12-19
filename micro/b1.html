@@ -480,6 +480,7 @@ details.qr>summary:hover{background:var(--surface-2)}
   .renvoi{border:0}
 }
 
+details.repli>summary small{display:block}
 body{display:block}
 main{max-width:1180px;margin:0 auto;padding:0 20px}
 .ecran-ma{min-height:100vh;padding:36px 0 48px;scroll-snap-align:start;
@@ -546,7 +547,7 @@ html{scroll-snap-type:y proximity}
 <main><section class="ecran-ma couverture" id="debut"><div class="fil">MD-26 · bloc 1</div><h1>Les micro-ateliers</h1><ol><li>MA-08 · Trouvez la flèche de retour</li><li>MA-09 · Cassez la boucle</li><li>MA-10 · Votre premier chiffre</li><li>MA-11 · Nommez le pattern</li></ol><p class="aide">Flèche droite ou espace : l'écran suivant. Flèche gauche : le précédent.</p></section><section class="ecran-ma" id="ma-08"><div class="fil">MD-26 · bloc 1 · MA-08</div><h1>Trouvez la flèche de retour</h1><div class="corps"><p>Trois extraits, trois systèmes du support de Rayonel. Un seul est un agent. Lequel, et quelle ligne le prouve ?</p>
 <p>Les trois utilisent le client du cours : <code>client.appeler(...)</code> rend une réponse avec <code>texte</code>, <code>demande_un_outil</code>, <code>appels_outils</code> et <code>message_brut</code> (§3.4).</p>
 <p>Extrait A</p>
-<pre class="lang-python"><code> 1  TRAITEMENTS = {"technique": envoyer_procedure, "facturation": ouvrir_dossier,
+<pre tabindex="0" class="lang-python"><code> 1  TRAITEMENTS = {"technique": envoyer_procedure, "facturation": ouvrir_dossier,
  2                 "commercial": prevenir_commercial, "autre": transmettre_a_sarah}
  3
  4  def trier(ticket):
@@ -561,7 +562,7 @@ html{scroll-snap-type:y proximity}
 13              continue
 14      return TRAITEMENTS.get(categorie, transmettre_a_sarah)(ticket)</code></pre>
 <p>Extrait B</p>
-<pre class="lang-python"><code> 1  def assister(question):
+<pre tabindex="0" class="lang-python"><code> 1  def assister(question):
  2      historique = [{"role": "system", "content": CONSIGNE_SANAD},
  3                    {"role": "user", "content": question}]
  4      for tour in range(6):
@@ -575,7 +576,7 @@ html{scroll-snap-type:y proximity}
 12                                 "content": json.dumps(vu, ensure_ascii=False)})
 13      return "Pas de reponse en 6 tours : transmis a Sarah."</code></pre>
 <p>Extrait C</p>
-<pre class="lang-python"><code> 1  def repondre_au_lot(tickets):
+<pre tabindex="0" class="lang-python"><code> 1  def repondre_au_lot(tickets):
  2      sorties = []
  3      for ticket in tickets:
  4          resume = client.appeler([{"role": "user", "content":
@@ -589,7 +590,7 @@ html{scroll-snap-type:y proximity}
 12      return sorties</code></pre>
 <p>Sortie, dans <code>observations/b1.md</code> : une lettre et le numéro de la ligne qui le prouve.</p></div></section><section class="ecran-ma" id="ma-09"><div class="fil">MD-26 · bloc 1 · MA-09</div><h1>Cassez la boucle</h1><div class="corps"><p>Pendant le TP1, dès que l'essai à blanc passe.</p>
 <p>La boucle de référence, celle du §3.4 :</p>
-<pre class="lang-python"><code> 1  def agent(question, plafond=8):
+<pre tabindex="0" class="lang-python"><code> 1  def agent(question, plafond=8):
  2      messages = [
  3          {"role": "system", "content": PROMPT_SYSTEME},
  4          {"role": "user",   "content": question},
@@ -612,15 +613,14 @@ html{scroll-snap-type:y proximity}
 21              })
 22
 23      return f"Je n'ai pas abouti en {plafond} etapes : je n'ai pas de reponse sure."</code></pre>
-<ol><li>Choisissez une seule de ces lignes : 4, 13, 19 ou 23, ou bien l'instruction des lignes 17 à 21, qui compte pour une. Variante à deux lignes : 13 et 17 à 21 ensemble.</li><li>Dans <code>sanad/agent.py</code>, fonction <code>repondre()</code>, retrouvez la ligne qui fait la même chose, et mettez-la en commentaire.</li><li>Écrivez votre prédiction avant de lancer : que dira l'essai à blanc, et que donnera une question posée au vrai modèle ?</li><li>Lancez l'essai à blanc, sans réseau, puis la question, avec le réseau :</li></ol>
-<pre><code>python -m sanad.essai
+<ol><li>Choisissez une seule de ces lignes : 4, 13, 19 ou 23, ou bien l'instruction des lignes 17 à 21, qui compte pour une. Variante à deux lignes : 13 et 17 à 21 ensemble.</li><li>Dans <code>sanad/agent.py</code>, fonction <code>repondre()</code>, retrouvez la ligne qui fait la même chose, et mettez-la en commentaire.</li><li>Écrivez votre prédiction avant de lancer : que dira l'essai à blanc, et que donnera une question posée au vrai modèle ?</li><li>Lancez les deux commandes : l'essai à blanc, sans réseau, puis la question, avec le réseau.</li><li>Remettez la ligne, et relancez l'essai à blanc : il doit passer comme avant.</li></ol>
+<pre tabindex="0"><code>python -m sanad.essai
 python -m sanad.agent "J'ai ete preleve deux fois ce mois-ci, je fais comment ?"</code></pre>
-<ol><li>Remettez la ligne, et relancez l'essai à blanc.</li></ol>
 <p>Sortie, dans <code>observations/b1.md</code> : la ligne supprimée, la prédiction, le symptôme observé et si les deux coïncident.</p></div></section><section class="ecran-ma" id="ma-10"><div class="fil">MD-26 · bloc 1 · MA-10</div><h1>Votre premier chiffre</h1><div class="corps"><p>Pendant le TP1, dès que l'essai à blanc passe, depuis la racine du dépôt :</p>
-<pre><code>python mesure.py --agent sanad --taches taches/b1.jsonl --limite 2 --repetitions 2 --fournisseur groq</code></pre>
+<pre tabindex="0"><code>python mesure.py --agent sanad --taches taches/b1.jsonl --limite 2 --repetitions 2 --fournisseur groq</code></pre>
 <p>Deux tâches, b1-01 et b1-02, lancées deux fois chacune : quatre exécutions, chez Groq, comme la mesure rapide du §5 de la feuille du TP1.</p>
-<p>Avant de lancer, écrivez une prédiction : les deux premières lignes du bilan seront-elles égales ? Puis relevez le taux de résolution et la réussite répétée.</p>
-<p>Sortie, dans <code>observations/b1.md</code> : les deux nombres et une phrase : lequel annonceriez-vous à un client, et pourquoi ?</p></div></section><section class="ecran-ma" id="ma-11"><div class="fil">MD-26 · bloc 1 · MA-11</div><h1>Nommez le pattern</h1><div class="corps"><p>Quatre architectures, toutes fictives. Nommez le pattern d'orchestration de chacune, parmi les six du §3.6.</p>
+<p>Les deux premières lignes du bilan sont <code>taux de resolution</code>, la part des quatre exécutions réussies, et <code>reussite repetee</code>, la part des deux tâches réussies à chaque fois. Avant de lancer, prédisez : seront-elles égales ? Puis relevez les deux nombres. Le second ne peut pas dépasser le premier ; si c'est ce que vous avez noté, vous avez inversé les lignes.</p>
+<p>Sortie, dans <code>observations/b1.md</code> : les deux nombres et une phrase : lequel annonceriez-vous à un client, et pourquoi ?</p></div></section><section class="ecran-ma" id="ma-11"><div class="fil">MD-26 · bloc 1 · MA-11</div><h1>Nommez le pattern</h1><div class="corps"><p>Quatre architectures, toutes fictives. Nommez le pattern d'orchestration de chacune, parmi les six du §3.6 : enchaînement de prompts, routage, parallélisation, orchestrateur et exécutants, évaluateur et optimiseur, boucle autonome. Deux questions aident à trancher : le chemin est-il écrit d'avance, et qui décide du découpage ?</p>
 <ol><li>Un cabinet d'avocats fait résumer ses contrats. Un premier appel de modèle écrit le résumé ; un second le relit contre six points obligatoires et dit ce qui manque. Le premier réécrit, jusqu'à ce que le relecteur n'ait plus rien à signaler, ou après trois passages.</li><li>Une boutique en ligne cherche les réclamations parmi ses avis clients. Chaque avis part en même temps vers trois appels de modèle, avec la même consigne. La réponse donnée par au moins deux des trois l'emporte.</li><li>Un éditeur reçoit des demandes d'audit de code. Un modèle lit la demande, décide quelles parties examiner, et confie chacune à un sous-agent. Il rassemble leurs rapports en une note ; le nombre de parties change d'une demande à l'autre.</li><li>Un transporteur reçoit des messages WhatsApp. Un appel de modèle rend une étiquette parmi trois : suivi de colis, réclamation ou devis. Chaque étiquette déclenche un traitement écrit à l'avance.</li></ol>
 <p>Sortie, dans <code>observations/b1.md</code> : quatre noms.</p></div></section>
 <footer class="colophon"><p class="colophon-module">MD-26 · Intelligence Artificielle Agentique</p></footer></main>

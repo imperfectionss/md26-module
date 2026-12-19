@@ -229,7 +229,7 @@ def verifier_fournisseurs() -> None:
         variable = f"LLM_{nom.upper().replace('-', '_')}_CLE"
         if os.environ.get(variable, "").strip() in ("", "..."):
             remede = (f"Collez votre cle dans .env, a la ligne {variable}=, a la place "
-                      f"des trois points. Le compte se cree en suivant l'annexe C, section 7.")
+                      f"des trois points. Le chapitre R3, section 4, dit ou creer la cle.")
             if nom in plus_tard:
                 alerte(f"{nom} : pas encore de cle, il en faut une avant le "
                        f"{plus_tard[nom]}", remede)

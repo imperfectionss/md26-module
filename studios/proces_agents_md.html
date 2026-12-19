@@ -50,6 +50,8 @@ th{background:var(--surface)}
 @media (max-width:640px){body{font-size:17px}.manche{grid-template-columns:34px 1fr}table{font-size:14px}
   .piece .long{margin-left:0}}
 @media print{body{background:#fff;color:#000}.piece{border:0;padding:0;break-inside:avoid}}
+summary{cursor:pointer;font-weight:700}
+.seul ol{padding-left:24px}.seul li{margin:8px 0}
 </style>
 </head>
 <body>
@@ -57,10 +59,11 @@ th{background:var(--surface)}
 <div class="sur">MD-26 · bloc 5 · studio</div>
 <h1>Le procès de l'AGENTS.md</h1>
 
-<div class="cadre"><b>Quatre fichiers de contexte réels, de dépôts publics,
-projetés tels quels.</b> Chacun passe en procès : une équipe le défend, une
-autre l'attaque. On ne juge pas le projet, on juge le fichier, ligne par
-ligne. Les extraits sont cités tels qu'observés le 3 octobre 2026, au commit
+<div class="cadre"><b>Quatre fichiers <code>AGENTS.md</code> réels, de dépôts
+publics.</b> Un agent de code lit ce fichier, à la racine du dépôt, avant de
+travailler : on y écrit les règles de la maison. Chacun passe en procès : une
+équipe le défend, une autre l'attaque, ligne par ligne. La qualité du projet
+n'entre pas dans le débat. Les extraits sont cités tels qu'observés le 3 octobre 2026, au commit
 indiqué.</div>
 
 <h2>La règle</h2>
@@ -79,8 +82,8 @@ lignes de départ.</p></div></div>
 
 <h2>Qui gagne</h2>
 <p>L'équipe qui a le mieux <b>chiffré</b> le coût en contexte de ce qu'elle
-gardait ou coupait. Pas celle qui a le plus parlé : celle qui a mis un nombre
-sur chaque ligne.</p>
+gardait ou coupait, avec un nombre sur chaque ligne. Le temps de parole ne
+compte pas.</p>
 
 <h2>Les quatre pièces</h2>
 
@@ -151,6 +154,28 @@ son effet, trois tâches, trois fois de chaque côté.</p>
 <a href="https://github.com/temporalio/temporal/blob/109a38e8ca48/AGENTS.md">temporalio/temporal</a> (commit 109a38e),
 <a href="https://github.com/block/goose/blob/70fe8cbbbc11/AGENTS.md">block/goose</a> (commit 70fe8cb).
 Ces liens pointent la version citée ; les dépôts ont pu changer depuis.</p>
+
+<details class="cadre seul">
+<summary>Vous faites ce studio seul ?</summary>
+<p>Vous jouez les deux équipes, l'une après l'autre, sur un seul fichier : celui
+de uv, le plus court. Ouvrez-le par son lien, juste au-dessus, et recopiez-le
+dans un tableur, une ligne par rangée.</p>
+<ol>
+<li><b>La défense.</b> À côté de chaque ligne, écrivez la décision qu'elle
+change pour l'agent. Si vous n'avez rien à écrire, la ligne est à couper.</li>
+<li><b>L'attaque.</b> Chiffrez la ligne : son nombre de caractères divisé par
+quatre donne à peu près ses tokens. Multipliez par douze, pour un agent qui fait
+douze tours : elle est relue à chacun.</li>
+<li><b>Le verdict.</b> Gardez ou coupez, ligne par ligne, comptez, et remplissez
+la première rangée du tableau.</li>
+<li><b>Les trois autres fichiers.</b> Jugez seulement les extraits affichés ici,
+et laissez vide leur colonne « Lignes gardées ».</li>
+</ol>
+<p><b>Vous avez fini</b> quand chaque ligne gardée porte une décision et un
+nombre de tokens. Tirez-en votre gabarit : la liste des sortes de lignes qui ont
+survécu. Comparez-le à l'exemple du §8.2 du polycopié, puis servez-vous-en à
+l'étape 1 du TP5.</p>
+</details>
 </main>
 </body>
 </html>

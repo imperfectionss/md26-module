@@ -480,6 +480,7 @@ details.qr>summary:hover{background:var(--surface-2)}
   .renvoi{border:0}
 }
 
+details.repli>summary small{display:block}
 body{display:block}
 main{max-width:1180px;margin:0 auto;padding:0 20px}
 .ecran-ma{min-height:100vh;padding:36px 0 48px;scroll-snap-align:start;
@@ -545,18 +546,18 @@ html{scroll-snap-type:y proximity}
 <body>
 <main><section class="ecran-ma couverture" id="debut"><div class="fil">MD-26 · bloc 3</div><h1>Les micro-ateliers</h1><ol><li>MA-19 · Réécrivez la description</li><li>MA-20 · L'ablation minute</li><li>MA-21 · L'erreur qui sert</li><li>MA-22 · Le champ qui dit non</li><li>MA-46 · Ce que coûte une recherche</li></ol><p class="aide">Flèche droite ou espace : l'écran suivant. Flèche gauche : le précédent.</p></section><section class="ecran-ma" id="ma-19"><div class="fil">MD-26 · bloc 3 · MA-19</div><h1>Réécrivez la description</h1><div class="corps"><p>L'agent a quatre outils. Trois cherchent, et leurs noms ne disent rien : <code>recherche_a</code>, <code>recherche_b</code>, <code>recherche_c</code>. Seule la description dit à quoi chacun sert. Celle de <code>recherche_a</code>, l'outil des incidents en cours, est vague exprès ; les trois autres sont décrites une fois pour toutes.</p>
 <p>Avant de lancer, prédisez : vers quel outil part la demande sur WhatsApp ?</p>
-<pre><code>python micro/ma19_description.py</code></pre>
+<pre tabindex="0"><code>python micro/ma19_description.py</code></pre>
 <p>Le script passe deux demandes à l'agent et affiche, pour chacune, le premier outil demandé. Rien n'est exécuté. Lancez-le une première fois sans rien changer et notez les deux outils choisis. Puis remplacez le texte de la ligne <code>DESCRIPTION = "Cherche des informations."</code> par une vraie description de <code>recherche_a</code>, et relancez. Ne touchez ni aux noms ni aux autres descriptions.</p>
 <p>Sortie, dans <code>observations/b3.md</code> : les deux outils choisis avant, les deux après et la phrase de votre description qui a suffi. Deux appels ne donnent pas un taux ; relancez pour voir si le choix tient.</p></div></section><section class="ecran-ma" id="ma-20"><div class="fil">MD-26 · bloc 3 · MA-20</div><h1>L'ablation minute</h1><div class="corps"><p>La même tâche avec 3, 6 et 12 outils, une fois chacune. Ce qui se compare : les tokens par tour.</p>
 <p>Il faut vos six définitions de l'étape 1 du TP3 : sans elles, <code>--outils</code> refuse de tourner.</p>
-<pre><code>python mesure.py --agent sanad --taches taches/b3.jsonl --limite 1 --repetitions 1 --outils 3 --sortie mesures/ma20_3.json
+<pre tabindex="0"><code>python mesure.py --agent sanad --taches taches/b3.jsonl --limite 1 --repetitions 1 --outils 3 --sortie mesures/ma20_3.json
 python mesure.py --agent sanad --taches taches/b3.jsonl --limite 1 --repetitions 1 --outils 6 --sortie mesures/ma20_6.json
 python mesure.py --agent sanad --taches taches/b3.jsonl --limite 1 --repetitions 1 --outils 12 --sortie mesures/ma20_12.json
 python micro/ma20_par_tour.py</code></pre>
 <ul><li><code>--limite 1</code> ne garde que la première tâche, <code>b3-01</code>, à laquelle la documentation suffit : les trois configurations peuvent la réussir.</li><li>Seule l'option <code>--outils</code> change d'une ligne à l'autre. Les mesures passent par votre fournisseur de mesure, comme toutes celles de <code>mesure.py</code>.</li><li><code>ma20_par_tour.py</code> lit les trois fichiers sans appel d'API, puis affiche pour chacun les tokens d'entrée, le nombre de tours et leur rapport.</li></ul>
 <p>Avant de lancer, prédisez l'ordre des trois nombres.</p>
 <p>Sortie, dans <code>observations/b3.md</code> : trois nombres de tokens par tour et le nombre d'outils que vous recommandez. Trois exécutions ne donnent pas de taux : les tokens, si.</p></div></section><section class="ecran-ma" id="ma-21"><div class="fil">MD-26 · bloc 3 · MA-21</div><h1>L'erreur qui sert</h1><div class="corps"><p>Ces trois outils lèvent une exception quand les choses tournent mal. Réécrivez-les pour qu'ils rendent une observation que l'agent peut utiliser.</p>
-<pre class="lang-python"><code># 1. Les tickets deja traites qui ressemblent au probleme du client
+<pre tabindex="0" class="lang-python"><code># 1. Les tickets deja traites qui ressemblent au probleme du client
 def chercher_ticket_similaire(description):
     proches = [t for t in TICKETS if mots_communs(description, t) &gt;= 2]
     return {"ticket": proches[0]}            # IndexError quand rien ne ressemble
@@ -575,7 +576,7 @@ def etat_du_service():
     return r.json()</code></pre>
 <p><code>TICKETS</code>, <code>FACTURES</code> et <code>ADRESSE_ETAT</code> sont définis plus haut dans le fichier ; <code>mots_communs</code> compte les mots que la description partage avec un ticket. Telle quelle, chaque exception remonte jusqu'à la boucle, et l'agent ne lit que « l'outil a échoué ».</p>
 <p>Sortie, dans <code>observations/b3.md</code> : les trois retours réécrits et, pour chacun, ce que l'agent fera au tour suivant.</p></div></section><section class="ecran-ma" id="ma-22"><div class="fil">MD-26 · bloc 3 · MA-22</div><h1>Le champ qui dit non</h1><div class="corps"><p>Sur papier. Le routeur de SANAD lit le premier message du client et remplit ce schéma. La réponse suivante applique les limites de la formule trouvée.</p>
-<pre class="lang-json"><code>{"type": "object",
+<pre tabindex="0" class="lang-json"><code>{"type": "object",
  "properties": {
    "formule": {"type": "string", "enum": ["Solo", "Pro", "Multi-boutiques"]},
    "raison":  {"type": "string"}
@@ -583,12 +584,12 @@ def etat_du_service():
  "required": ["formule", "raison"],
  "additionalProperties": false}</code></pre>
 <p>Les formules, page 1 de la documentation :</p>
-<div class="tableau"><table><thead><tr><th>Formule</th><th>Prix par mois, hors taxes</th><th>Limites</th></tr></thead><tbody><tr><td>Solo</td><td>149 dirhams</td><td>Une boutique, une caisse, un utilisateur</td></tr><tr><td>Pro</td><td>299 dirhams</td><td>Une boutique, trois caisses, cinq utilisateurs</td></tr><tr><td>Multi-boutiques</td><td>549 dirhams</td><td>Jusqu'à cinq boutiques, utilisateurs illimités</td></tr></tbody></table></div>
+<div class="tableau" tabindex="0"><table><thead><tr><th>Formule</th><th>Prix par mois, hors taxes</th><th>Limites</th></tr></thead><tbody><tr><td>Solo</td><td>149 dirhams</td><td>Une boutique, une caisse, un utilisateur</td></tr><tr><td>Pro</td><td>299 dirhams</td><td>Une boutique, trois caisses, cinq utilisateurs</td></tr><tr><td>Multi-boutiques</td><td>549 dirhams</td><td>Jusqu'à cinq boutiques, utilisateurs illimités</td></tr></tbody></table></div>
 <p>Cinq premiers messages :</p>
 <ol><li>« Je suis sur la formule Solo. Je peux ajouter ma sœur comme utilisatrice ? »</li><li>« Mes deux boutiques, à Fès et à Meknès, sont sur le même compte. Je peux en ouvrir une troisième ? »</li><li>« Ma facture Rayonel est de 299 dirhams hors taxes par mois. Combien de caisses j'ai le droit d'avoir ? »</li><li>« Bonjour, je voudrais ajouter un caissier. »</li><li>« J'ai trois caisses et sept employés, chacun avec son compte. Je peux en ajouter un huitième ? »</li></ol>
 <p>Ajoutez la valeur « je ne sais pas » à l'énumération. Quel cas sauve-t-elle ?</p>
 <p>Sortie, dans <code>observations/b3.md</code> : le numéro du cas et ce que le système répondait avant, quand il devait choisir une formule.</p></div></section><section class="ecran-ma" id="ma-46"><div class="fil">MD-26 · bloc 3 · MA-46</div><h1>Ce que coûte une recherche</h1><div class="corps"><p>Sur papier, sans appel d'API. Votre agent fait trois recherches web par résolution, avec votre propre outil de recherche. Combien coûtent-elles et que reste-t-il de la cible ?</p>
-<div class="tableau"><table><thead><tr><th>Donnée</th><th>Valeur</th><th>Source</th></tr></thead><tbody><tr><td>Recherches</td><td>3 par résolution, toutes au tour 3 d'une boucle de 8 tours</td><td></td></tr><tr><td>Prix d'une recherche</td><td>Brave Search, 5 $ pour 1 000 recherches, au-delà du crédit mensuel</td><td>Annexe C, §8, relevé des 24 et 25 septembre 2026</td></tr><tr><td>Résultats</td><td>5 par recherche, que votre outil met dans le contexte</td><td></td></tr><tr><td>Une page tronquée</td><td>400 tokens</td><td>Chapitre 6, §6.10.4</td></tr><tr><td>Une page non tronquée</td><td>3 000 tokens</td><td>Chapitre 6, §6.10.4</td></tr><tr><td>Relectures</td><td>À chaque tour restant, du tour 4 au tour 8</td><td></td></tr><tr><td>Prix d'un token d'entrée</td><td>Gemini 3.5 Flash-Lite, 0,30 $ le million, prix Google du 16 octobre 2026</td><td>Annexe C, §7</td></tr><tr><td>Cible du semestre</td><td>0,10 $ par résolution, tout compris</td><td>Annexe C, §8</td></tr></tbody></table></div>
+<div class="tableau" tabindex="0"><table><thead><tr><th>Donnée</th><th>Valeur</th><th>Source</th></tr></thead><tbody><tr><td>Recherches</td><td>3 par résolution, toutes au tour 3 d'une boucle de 8 tours</td><td></td></tr><tr><td>Prix d'une recherche</td><td>Brave Search, 5 $ pour 1 000 recherches, au-delà du crédit mensuel</td><td>Annexe C, §8, relevé des 24 et 25 septembre 2026</td></tr><tr><td>Résultats</td><td>5 par recherche, que votre outil met dans le contexte</td><td></td></tr><tr><td>Une page tronquée</td><td>400 tokens</td><td>Chapitre 6, §6.10.4</td></tr><tr><td>Une page non tronquée</td><td>3 000 tokens</td><td>Chapitre 6, §6.10.4</td></tr><tr><td>Relectures</td><td>À chaque tour restant, du tour 4 au tour 8</td><td></td></tr><tr><td>Prix d'un token d'entrée</td><td>Gemini 3.5 Flash-Lite, 0,30 $ le million, prix Google du 16 octobre 2026</td><td>Annexe C, §7</td></tr><tr><td>Cible du semestre</td><td>0,10 $ par résolution, tout compris</td><td>Annexe C, §8</td></tr></tbody></table></div>
 <p>Calculez le coût des trois recherches, puis celui des pages relues, tronquées puis non tronquées.</p>
 <p>Sortie, dans <code>observations/b3.md</code> : quatre nombres, les trois coûts et le total le plus lourd ; le poste qui domine, avec et sans troncature ; et ce qu'il reste des 0,10 $ dans les deux cas.</p></div></section>
 <footer class="colophon"><p class="colophon-module">MD-26 · Intelligence Artificielle Agentique</p></footer></main>

@@ -39,6 +39,8 @@ th{background:var(--surface)}
 code{font-family:var(--mono);font-size:15px;background:var(--code-bg);border-radius:6px;padding:1px 5px}
 @media (max-width:640px){body{font-size:17px}.echange,.manche{grid-template-columns:30px 1fr}table{font-size:14px}}
 @media print{body{background:#fff;color:#000}}
+summary{cursor:pointer;font-weight:700}
+.seul ol{padding-left:24px}.seul li{margin:8px 0}
 </style>
 </head>
 <body>
@@ -46,10 +48,11 @@ code{font-family:var(--mono);font-size:15px;background:var(--code-bg);border-rad
 <div class="sur">MD-26 · bloc 6 · studio</div>
 <h1>Qu'est-ce qu'on retient ?</h1>
 
-<div class="cadre"><b>Une conversation de vingt échanges, projetée.</b> Un
-client de Rayonel écrit à SANAD. Chaque équipe décide, ligne par ligne, ce qui
-devient un fait durable à garder en mémoire, et jusqu'à quand. On compare : vous
-ne retiendrez pas tous la même chose, et c'est le sujet.</div>
+<div class="cadre"><b>Une conversation de vingt messages.</b> Un client de
+Rayonel écrit à SANAD, l'assistant du support. Chaque équipe décide, ligne par
+ligne, ce qui devient un fait durable, c'est-à-dire une information qui servira
+encore dans une prochaine conversation, et jusqu'à quand elle reste vraie. On
+compare ensuite : vous ne retiendrez pas tous la même chose.</div>
 
 <h2>La conversation</h2>
 <div class="echange"><span class="t">1</span><div><span class="qui c">client</span><p>Bonjour, je tiens une épicerie à Témara.</p></div></div>
@@ -103,6 +106,26 @@ jette, et comment on date. C'est la règle de l'étape 2 du TP.</p></div></div>
 (ligne 4), puis résolu (ligne 12) : vous retrouverez ce cas à l'étape 4 du TP,
 la validité temporelle, où un changement d'offre ou d'adresse joue le même
 rôle.</p>
+
+<details class="cadre seul">
+<summary>Vous faites ce studio seul ?</summary>
+<p>Il vous faut le tableau ci-dessus, recopié dans un fichier.</p>
+<ol>
+<li><b>Remplissez les sept lignes du tableau.</b> Le format, sur une ligne qui
+n'y est pas, la 1 : « le client tient une épicerie à Témara », clé
+<code>commerce</code>, vrai jusqu'à un déménagement.</li>
+<li><b>Relisez-le comme l'agent le lira demain,</b> sans la conversation. Une
+ligne qui lui ferait dire une chose fausse est à corriger.</li>
+<li><b>Cherchez ce que le tableau ne vous demandait pas :</b> un autre message du
+client mérite-t-il d'être gardé ?</li>
+<li><b>Écrivez votre politique en trois phrases :</b> ce qu'on retient, ce qu'on
+jette, comment on date.</li>
+</ol>
+<p><b>Vous avez fini</b> quand votre politique tranche un cas nouveau sans que
+vous la changiez. Essayez-la sur <code>donnees/conversations/C-4471_jour1.json</code>,
+de la branche <code>tp6-depart</code>. Les §9.4 et §9.6 du polycopié donnent les
+raisons de garder, et de dater.</p>
+</details>
 </main>
 </body>
 </html>
