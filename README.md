@@ -7,7 +7,8 @@ TP. Le polycopié, chapitre R3, explique chaque étape.
 ## Faire la copie de votre binôme
 
 1. En haut de cette page : *Use this template*, puis *Create a new repository*.
-2. Nom : `md26-binome-NN`, avec le numéro de la carte de votre binôme.
+2. Nom : `md26-binome-NN`, avec le numéro de votre binôme, celui que le
+   téléphone a affiché avec votre compte n8n au TP0.
    Visibilité : *Private*. Ne cochez pas *Include all branches*.
 3. Dans votre copie : *Settings*, *Collaborators*, *Add people*. Ajoutez votre
    binôme, puis le compte de l'enseignant, `imperfectionss`.
