@@ -1,6 +1,6 @@
 # Page 2 · Créer son compte et se connecter
 
-*Documentation de Kounach, logiciel de gestion pour commerçants. Kounach SARL, Casablanca. Entreprise, produit et chiffres fictifs, écrits pour le module MD-26.*
+*Documentation de Rayonel, logiciel de gestion pour commerçants. Rayonel SARL, Casablanca. Entreprise, produit et chiffres fictifs, écrits pour le module MD-26.*
 
 ## Créer un compte
 
@@ -13,7 +13,7 @@ actif au bout d'une minute.
 ## Le mot de passe
 
 Il doit compter au moins dix caractères, dont un chiffre et une majuscule.
-Kounach ne vous demande jamais votre mot de passe par téléphone, par courriel ou
+Rayonel ne vous demande jamais votre mot de passe par téléphone, par courriel ou
 par WhatsApp : un message qui vous le demande ne vient pas de nous.
 
 ## Mot de passe oublié
@@ -39,7 +39,7 @@ par SMS. Si vous changez de numéro de téléphone, modifiez-le d'abord dans
 « Mon compte », rubrique Sécurité, depuis un appareil déjà reconnu. Sans accès
 à l'ancien numéro, le support vérifie votre identité avant de changer le numéro :
 il faut la copie de la carte nationale du gérant et le dernier relevé de
-prélèvement Kounach.
+prélèvement Rayonel.
 
 ## Les utilisateurs
 

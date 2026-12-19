@@ -1,13 +1,13 @@
-# Page 1 · Présentation de Kounach et de ses formules
+# Page 1 · Présentation de Rayonel et de ses formules
 
-*Documentation de Kounach, logiciel de gestion pour commerçants. Kounach SARL, Casablanca. Entreprise, produit et chiffres fictifs, écrits pour le module MD-26.*
+*Documentation de Rayonel, logiciel de gestion pour commerçants. Rayonel SARL, Casablanca. Entreprise, produit et chiffres fictifs, écrits pour le module MD-26.*
 
-Kounach est un logiciel de gestion pour les petits commerces : épiceries, salons
+Rayonel est un logiciel de gestion pour les petits commerces : épiceries, salons
 de coiffure, quincailleries, boutiques de vêtements, pharmacies de quartier. Il
 s'utilise dans un navigateur, sur un ordinateur ou une tablette, et sur
-téléphone pour consulter les chiffres du jour. Son nom vient du carnet où le
-commerçant note ce que ses clients lui doivent : Kounach tient ce carnet, et le
-reste.
+téléphone pour consulter les chiffres du jour. Son nom vient des rayons du
+magasin : Rayonel suit ce qui en sort, ce qui y entre, et ce que les clients
+doivent encore.
 
 ## Les quatre modules
 

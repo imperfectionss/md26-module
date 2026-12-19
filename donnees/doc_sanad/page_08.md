@@ -1,6 +1,6 @@
 # Page 8 · Changer de formule, ou résilier
 
-*Documentation de Kounach, logiciel de gestion pour commerçants. Kounach SARL, Casablanca. Entreprise, produit et chiffres fictifs, écrits pour le module MD-26.*
+*Documentation de Rayonel, logiciel de gestion pour commerçants. Rayonel SARL, Casablanca. Entreprise, produit et chiffres fictifs, écrits pour le module MD-26.*
 
 ## Changer de formule
 
@@ -19,7 +19,7 @@ rubrique Abonnement, bouton « Résilier ». Elle ne se fait pas par téléphone
 reste actif jusqu'à la fin du préavis, et le dernier prélèvement couvre ce
 dernier mois. Le mois entamé n'est pas remboursé.
 
-Avant de valider, Kounach propose deux choses : une formule moins chère, et une
+Avant de valider, Rayonel propose deux choses : une formule moins chère, et une
 suspension de trois mois au plus, pour une boutique fermée pour travaux ou pour
 la saison. Pendant une suspension, rien n'est prélevé, et les données restent.
 

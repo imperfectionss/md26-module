@@ -1,9 +1,9 @@
 # Page 6 · La facturation de vos clients
 
-*Documentation de Kounach, logiciel de gestion pour commerçants. Kounach SARL, Casablanca. Entreprise, produit et chiffres fictifs, écrits pour le module MD-26.*
+*Documentation de Rayonel, logiciel de gestion pour commerçants. Rayonel SARL, Casablanca. Entreprise, produit et chiffres fictifs, écrits pour le module MD-26.*
 
 Ce module sert à facturer **vos** clients professionnels. Les factures que
-Kounach vous adresse, pour votre abonnement, sont à la page 7.
+Rayonel vous adresse, pour votre abonnement, sont à la page 7.
 
 ## Devis et factures
 
@@ -14,7 +14,7 @@ ou à partir d'une vente de caisse.
 
 ## Les mentions obligatoires
 
-Kounach ajoute de lui-même les mentions exigées au Maroc : votre raison sociale,
+Rayonel ajoute de lui-même les mentions exigées au Maroc : votre raison sociale,
 votre identifiant commun de l'entreprise (ICE), votre identifiant fiscal, votre
 numéro de registre de commerce, et l'ICE de votre client quand c'est une
 entreprise. Ces informations se saisissent une fois dans « Réglages », rubrique

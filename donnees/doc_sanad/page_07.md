@@ -1,13 +1,13 @@
 # Page 7 · Votre abonnement et vos prélèvements
 
-*Documentation de Kounach, logiciel de gestion pour commerçants. Kounach SARL, Casablanca. Entreprise, produit et chiffres fictifs, écrits pour le module MD-26.*
+*Documentation de Rayonel, logiciel de gestion pour commerçants. Rayonel SARL, Casablanca. Entreprise, produit et chiffres fictifs, écrits pour le module MD-26.*
 
-Cette page parle de ce que **vous** payez à Kounach. Pour les factures que vous
+Cette page parle de ce que **vous** payez à Rayonel. Pour les factures que vous
 établissez pour vos propres clients, voyez la page 6.
 
-## Vos factures Kounach
+## Vos factures Rayonel
 
-Chaque mois, Kounach émet une facture pour votre abonnement. Vous la retrouvez
+Chaque mois, Rayonel émet une facture pour votre abonnement. Vous la retrouvez
 dans votre espace client, rubrique **Documents**, au format PDF, avec toutes les
 factures précédentes depuis l'ouverture du compte. Elle part aussi par courriel
 à l'adresse du propriétaire du compte.
@@ -46,12 +46,12 @@ le dossier au service comptable, qui répond sous 48 heures.
 
 ## Un prélèvement refusé
 
-Si le prélèvement échoue, Kounach réessaie trois jours plus tard, puis le 15 du
+Si le prélèvement échoue, Rayonel réessaie trois jours plus tard, puis le 15 du
 mois. Le propriétaire reçoit un courriel à chaque échec. Après **quinze jours**
 d'impayé, le compte passe en lecture seule : les données restent visibles, la
 caisse ne vend plus. Il se réactive dès que le paiement est régularisé.
 
 ## La TVA de l'abonnement
 
-Les prix des formules sont hors taxes (page 1). La facture Kounach porte la TVA
+Les prix des formules sont hors taxes (page 1). La facture Rayonel porte la TVA
 à 20 %, récupérable par votre comptable.

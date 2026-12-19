@@ -1,6 +1,6 @@
 # Page 3 · La caisse
 
-*Documentation de Kounach, logiciel de gestion pour commerçants. Kounach SARL, Casablanca. Entreprise, produit et chiffres fictifs, écrits pour le module MD-26.*
+*Documentation de Rayonel, logiciel de gestion pour commerçants. Rayonel SARL, Casablanca. Entreprise, produit et chiffres fictifs, écrits pour le module MD-26.*
 
 ## Ouvrir la caisse
 
@@ -39,7 +39,7 @@ opérations.
 
 ## La clôture de la journée
 
-En fin de journée, le caissier compte les espèces et lance la clôture. Kounach
+En fin de journée, le caissier compte les espèces et lance la clôture. Rayonel
 compare le montant compté au montant attendu et affiche l'écart. Le rapport de
 clôture, appelé rapport Z, résume les ventes par moyen de paiement et par taux
 de TVA. Il ne se modifie plus une fois émis.
@@ -48,7 +48,7 @@ de TVA. Il ne se modifie plus une fois émis.
 
 La caisse continue de fonctionner sans connexion pendant **72 heures**. Les
 ventes sont gardées sur l'appareil et envoyées dès que la connexion revient. Le
-paiement par carte dépend du terminal, pas de Kounach. Au-delà de 72 heures sans
+paiement par carte dépend du terminal, pas de Rayonel. Au-delà de 72 heures sans
 connexion, la caisse se verrouille pour éviter une perte de données : il suffit
 de la reconnecter. Ne videz jamais les données du navigateur d'une caisse qui a
 des ventes en attente d'envoi : elles seraient perdues.

@@ -1,6 +1,6 @@
 # Page 4 · Le stock
 
-*Documentation de Kounach, logiciel de gestion pour commerçants. Kounach SARL, Casablanca. Entreprise, produit et chiffres fictifs, écrits pour le module MD-26.*
+*Documentation de Rayonel, logiciel de gestion pour commerçants. Rayonel SARL, Casablanca. Entreprise, produit et chiffres fictifs, écrits pour le module MD-26.*
 
 ## Ajouter un produit
 
@@ -14,7 +14,7 @@ se vend en le cherchant par son nom.
 Pour plus de vingt produits, l'import est plus rapide. Téléchargez le modèle de
 fichier dans « Stock », rubrique Importer : un tableau avec une ligne par
 produit. Remplissez-le dans un tableur, enregistrez-le au format CSV, puis
-importez-le. Kounach affiche les lignes refusées et la raison de chaque refus,
+importez-le. Rayonel affiche les lignes refusées et la raison de chaque refus,
 le plus souvent un prix vide ou un code-barres déjà utilisé. Un import ne
 supprime jamais un produit existant : il ajoute ou met à jour.
 
@@ -35,7 +35,7 @@ envoyée au fournisseur.
 ## L'inventaire
 
 Une fois par an au moins, comptez le stock réel. Lancez un inventaire dans
-« Stock », rubrique Inventaire : Kounach fige les quantités théoriques, vous
+« Stock », rubrique Inventaire : Rayonel fige les quantités théoriques, vous
 saisissez les quantités comptées, et il calcule les écarts. Pendant
 l'inventaire, la caisse continue de vendre.
 
@@ -46,7 +46,7 @@ produit. Sur un catalogue de plus de cinq mille produits, il peut mettre une
 minute à s'afficher. S'il ne s'ouvre pas du tout, ou si la page se fige :
 
 1. vérifiez que votre navigateur est à jour (page 9) ;
-2. fermez les autres onglets ouverts sur Kounach ;
+2. fermez les autres onglets ouverts sur Rayonel ;
 3. demandez l'état pour une seule catégorie de produits plutôt que pour tout le
    catalogue.
 

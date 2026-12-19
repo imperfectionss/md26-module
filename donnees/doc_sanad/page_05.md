@@ -1,6 +1,6 @@
 # Page 5 · Les clients et l'ardoise
 
-*Documentation de Kounach, logiciel de gestion pour commerçants. Kounach SARL, Casablanca. Entreprise, produit et chiffres fictifs, écrits pour le module MD-26.*
+*Documentation de Rayonel, logiciel de gestion pour commerçants. Rayonel SARL, Casablanca. Entreprise, produit et chiffres fictifs, écrits pour le module MD-26.*
 
 ## La fiche client
 
@@ -28,7 +28,7 @@ même.
 
 ## Les rappels
 
-Kounach peut envoyer un rappel au client dont la dette dépasse un nombre de
+Rayonel peut envoyer un rappel au client dont la dette dépasse un nombre de
 jours que vous choisissez. Le rappel part par SMS ou par WhatsApp, avec le
 montant dû et le nom du commerce, jamais le détail des achats. Les SMS de rappel
 sont compris dans la formule, dans la limite de 200 par mois et par boutique ;
@@ -38,7 +38,7 @@ au-delà, ils coûtent 0,20 dirham chacun.
 
 Avant d'envoyer des rappels à un client, demandez-lui son accord, et notez-le
 dans sa fiche : la case « Accepte les rappels » doit être cochée. Sans elle,
-Kounach n'envoie rien. La page 10 explique pourquoi : un numéro de téléphone
+Rayonel n'envoie rien. La page 10 explique pourquoi : un numéro de téléphone
 est une donnée personnelle.
 
 ## L'export

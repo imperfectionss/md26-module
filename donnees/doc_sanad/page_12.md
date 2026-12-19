@@ -1,8 +1,8 @@
 # Page 12 · Questions fréquentes
 
-*Documentation de Kounach, logiciel de gestion pour commerçants. Kounach SARL, Casablanca. Entreprise, produit et chiffres fictifs, écrits pour le module MD-26.*
+*Documentation de Rayonel, logiciel de gestion pour commerçants. Rayonel SARL, Casablanca. Entreprise, produit et chiffres fictifs, écrits pour le module MD-26.*
 
-**Comment retrouver ma facture Kounach du mois dernier ?** Dans votre espace
+**Comment retrouver ma facture Rayonel du mois dernier ?** Dans votre espace
 client, rubrique Documents (page 7).
 
 **J'ai oublié mon mot de passe.** « Mot de passe oublié » sur la page de

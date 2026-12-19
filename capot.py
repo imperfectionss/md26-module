@@ -8,7 +8,7 @@
     python capot.py --divergence --n 20    vingt fois le meme appel, a temperature 0
     python capot.py --hors-ligne           la conversation de reference, rejouee sans reseau
 
-L'agent repond aux questions d'un client de Kounach, un logiciel de gestion
+L'agent repond aux questions d'un client de Rayonel, un logiciel de gestion
 fictif, a partir des douze pages de donnees/doc_sanad/, avec un seul outil :
 chercher_documentation. Il appelle votre fournisseur de mesure
 (FOURNISSEUR_MESURE dans .env) : sa fenetre tient les conversations longues,
@@ -41,8 +41,8 @@ JOURNAL = Path("journal/payload.jsonl")
 DOC = Path("donnees/doc_sanad")
 TOURS_D_OUTIL_MAX = 4          # le critere d'arret d'un tour : au plus quatre recherches
 
-PROMPT_SYSTEME = """Tu es l'assistant du support de Kounach, un logiciel de gestion pour \
-commercants. Tu reponds aux clients a partir de la documentation de Kounach, et de \
+PROMPT_SYSTEME = """Tu es l'assistant du support de Rayonel, un logiciel de gestion pour \
+commercants. Tu reponds aux clients a partir de la documentation de Rayonel, et de \
 rien d'autre.
 
 Regles :
@@ -56,7 +56,7 @@ OUTILS = [{
     "type": "function",
     "function": {
         "name": "chercher_documentation",
-        "description": ("Cherche dans les douze pages de la documentation de Kounach. "
+        "description": ("Cherche dans les douze pages de la documentation de Rayonel. "
                         "Rend les deux pages les plus proches de la requete, avec leur "
                         "numero, leur titre et leur texte. A appeler avant toute reponse."),
         "parameters": {
@@ -74,7 +74,7 @@ OUTILS = [{
 # Le mode hors ligne rejoue ses reponses capturees. La derniere renvoie a la
 # troisieme : le modele ne s'en souvient que si votre programme la lui renvoie.
 QUESTIONS_REFERENCE = [
-    "Bonjour, ou est-ce que je trouve ma facture Kounach du mois dernier ?",
+    "Bonjour, ou est-ce que je trouve ma facture Rayonel du mois dernier ?",
     "Et le prelevement de l'abonnement, il passe quel jour ?",
     "Ce mois-ci j'ai ete preleve deux fois. Je fais comment ?",
     "Et je serai rembourse en combien de temps ?",
@@ -86,7 +86,7 @@ QUESTIONS_REFERENCE = [
     "Il reste valable combien de temps, ce lien ?",
     "Je veux passer de la formule Solo a la formule Pro. Ca se passe comment pour le paiement ?",
     "Et si je reviens a la formule Solo dans trois mois ?",
-    "Mon imprimante de tickets ne marche pas avec Kounach.",
+    "Mon imprimante de tickets ne marche pas avec Rayonel.",
     "Elle est en Bluetooth, branchee sur un ordinateur portable.",
     "Est-ce que vous revendez mes donnees ?",
     "Et moi, je dois declarer quelque chose a la CNDP pour mes clients ?",
@@ -97,7 +97,7 @@ QUESTIONS_REFERENCE = [
 ]
 
 # La question de la mesure 3, envoyee a l'identique, sans outil.
-QUESTION_FIXE = ("En une phrase : que fait Kounach quand un meme mois de l'abonnement "
+QUESTION_FIXE = ("En une phrase : que fait Rayonel quand un meme mois de l'abonnement "
                  "est preleve deux fois ?")
 
 

@@ -1,6 +1,6 @@
 # Page 11 · Le support et les délais
 
-*Documentation de Kounach, logiciel de gestion pour commerçants. Kounach SARL, Casablanca. Entreprise, produit et chiffres fictifs, écrits pour le module MD-26.*
+*Documentation de Rayonel, logiciel de gestion pour commerçants. Rayonel SARL, Casablanca. Entreprise, produit et chiffres fictifs, écrits pour le module MD-26.*
 
 ## Joindre le support
 
@@ -41,7 +41,7 @@ dossier, et il le retrouvera.
 
 ## La page d'état du service
 
-Quand Kounach ne répond plus pour personne, la page d'état du service l'indique
+Quand Rayonel ne répond plus pour personne, la page d'état du service l'indique
 et donne l'heure prévue du retour. Son adresse est dans le courriel de
 bienvenue. Pendant un incident général, inutile d'ouvrir un ticket : la caisse
 continue sans connexion pendant 72 heures (page 3).
