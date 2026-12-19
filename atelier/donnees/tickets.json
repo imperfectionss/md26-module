@@ -1,6 +1,6 @@
 {
   "_commentaire": "Tickets fictifs. Aucune donnee personnelle reelle n'entre dans ce module. Le champ attendu est la categorie juste : il sert au jumeau Python, il n'est jamais donne au modele.",
-  "decor": "Kounach SARL, une PME de Casablanca, vend Kounach, un logiciel de gestion pour les commercants. Une soixantaine de tickets de support par jour. Salma, au support, y passe ses matinees.",
+  "decor": "Rayonel SARL, une PME de Casablanca, vend Rayonel, un logiciel de gestion pour les commercants. Une soixantaine de tickets de support par jour. Sarah, au support, y passe ses matinees.",
   "categories": [
     "technique",
     "facturation",

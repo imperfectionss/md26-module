@@ -34,7 +34,7 @@ FOURNISSEUR = None        # None : votre principal, celui de FOURNISSEUR_PRINCIP
 # La seule ligne a changer : la description de recherche_a, vague au depart.
 DESCRIPTION = "Cherche des informations."
 
-SYSTEME = ("Tu es l'assistant du support de Kounach, un logiciel de caisse. Pour "
+SYSTEME = ("Tu es l'assistant du support de Rayonel, un logiciel de caisse. Pour "
            "chaque demande, choisis l'outil qui convient et appelle-le une fois.")
 
 DEMANDES = [
@@ -58,7 +58,7 @@ def outils() -> list[dict]:
     recherche_a ne dit rien."""
     return [
         _chercheur("recherche_a", DESCRIPTION),
-        _chercheur("recherche_b", "Cherche dans la documentation publique de Kounach : modes "
+        _chercheur("recherche_b", "Cherche dans la documentation publique de Rayonel : modes "
                                   "d'emploi, prix et delais, le fonctionnement normal du logiciel."),
         _chercheur("recherche_c", "Cherche parmi les tickets de support deja clos et resolus, "
                                   "pour retrouver un cas semblable traite par le passe."),

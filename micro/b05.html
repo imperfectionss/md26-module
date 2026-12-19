@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Micro-ateliers · bloc 0.5</title>
+
+<style>
+:root{
+  /* neutres clairs et frais : le livre doit respirer */
+  --ground:#FBFCFD; --surface:#FFFFFF; --surface-2:#F5F7FA; --surface-3:#EDF1F5;
+  --text:#141A21; --muted:#59636E; --faint:#687380;
+  --line:#E3E8EE; --line-2:#CFD7E0;
+  /* accents, repris du systeme visuel du module */
+  --breche:#1F6FEB; --breche-bg:#EDF4FF; --breche-ink:#0B4795;
+  --mur:#D6283A;    --mur-bg:#FFF0F1;    --mur-ink:#9E1B29;
+  --rancon:#C96A00; --rancon-bg:#FFF6E9; --rancon-ink:#8A4B00;
+  --ok:#0F8A4F;     --ok-bg:#ECFBF2;     --ok-ink:#0B5F37;
+  /* le texte des liens, un cran plus fonce que l'accent : #1F6FEB ne tenait
+     que 4,3 de contraste sur les fonds gris des encadres (axe-core, 4,5
+     demande) ; celui-ci tient 4,7 sur le plus fonce, #EDF1F5 */
+  --lien:#1A66DB;
+  /* graphiques : le gris du contexte, la couleur allant au seul point dont
+     parle le texte */
+  --terne:#B3BDC8;
+  --r:10px; --r-sm:7px;
+  --ombre:0 1px 2px rgba(16,24,40,.05);
+  --ombre-2:0 4px 14px rgba(16,24,40,.08);
+  --nav:278px; --rail:236px; --haut:58px;
+  /* Polices du systeme pour le texte : IBM Plex et JetBrains Mono n'etaient
+     installees nulle part, tout le monde lisait deja en Segoe UI, Roboto ou SF.
+     Archivo, integree au fichier, pour les seuls grands titres. Les petites
+     etiquettes gardent la pile systeme : Archivo n'existe ici qu'en 700 et 800,
+     et une etiquette en 500 ou 600 serait sortie en 700. */
+  --f-corps:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;
+  --f-titre:var(--f-corps);
+  --f-affiche:"Archivo",var(--f-corps);
+  --f-mono:ui-monospace,"Cascadia Mono",Consolas,"SFMono-Regular",Menlo,"Liberation Mono",monospace;
+}
+/* sombre : jamais automatique, uniquement si le lecteur le demande */
+:root[data-theme="dark"]{
+  --ground:#10141A; --surface:#161B22; --surface-2:#1C232C; --surface-3:#222B35;
+  --text:#E8EDF3; --muted:#A6B2BF; --faint:#7C8896;
+  --line:#2A333E; --line-2:#3A4552;
+  --breche:#6AA7FF; --breche-bg:#16243A; --breche-ink:#BBD8FF;
+  --lien:#6AA7FF;
+  --mur:#FF8290;    --mur-bg:#2E1A1D;    --mur-ink:#FFC2C9;
+  --rancon:#FFB35C; --rancon-bg:#2E2317; --rancon-ink:#FFD9A6;
+  --ok:#5FD39A;     --ok-bg:#152A21;     --ok-ink:#A8E9C8;
+  --terne:#4B5765;
+  --ombre:none; --ombre-2:0 4px 14px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+html,body{max-width:100%;overflow-x:clip}
+body{margin:0;background:var(--ground);color:var(--text);
+  font:400 16.5px/1.68 var(--f-corps);-webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%}
+.ico{width:18px;height:18px;flex:none;display:block}
+:focus-visible{outline:2px solid var(--breche);outline-offset:2px;border-radius:4px}
+
+/* ---------- barre du haut ---------- */
+#haut{position:fixed;inset:0 0 auto 0;height:var(--haut);z-index:60;display:flex;
+  align-items:center;gap:10px;padding:0 14px;background:var(--surface);
+  border-bottom:1px solid var(--line)}
+#progres{position:absolute;left:0;bottom:-1px;height:2px;width:0;
+  background:var(--breche);transition:width .1s linear}
+#marque{display:flex;align-items:center;gap:8px;font-family:var(--f-affiche);min-height:40px;
+  font-weight:700;letter-spacing:-.01em;font-size:15.5px;white-space:nowrap;
+  color:var(--text);text-decoration:none}
+#marque .ico{color:var(--breche);width:19px;height:19px}
+#marque em{font-style:normal;color:var(--faint);font-weight:500}
+#bloc-recherche{flex:1 1 0;min-width:0;max-width:480px;position:relative;
+  margin-left:auto}
+#bloc-recherche .ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);
+  color:var(--faint);pointer-events:none;width:16px;height:16px}
+#q{width:100%;min-width:0;padding:8px 62px 8px 34px;border:1px solid var(--line-2);
+  border-radius:var(--r-sm);background:var(--ground);color:var(--text);
+  font:inherit;font-size:14.5px}
+#q::placeholder{color:var(--faint)}
+#q:focus{outline:none;border-color:var(--breche);box-shadow:0 0 0 3px var(--breche-bg)}
+#raccourci{position:absolute;right:9px;top:50%;transform:translateY(-50%);
+  font:600 10.5px/1 var(--f-corps);letter-spacing:.02em;color:var(--faint);border:1px solid var(--line-2);
+  border-radius:4px;padding:3px 5px;pointer-events:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:1px solid var(--line-2);background:var(--surface);color:var(--muted);
+  border-radius:var(--r-sm);padding:7px 9px;font:inherit;font-size:13.5px;
+  cursor:pointer;transition:background .12s,color .12s}
+.btn:hover{background:var(--surface-2);color:var(--text)}
+#menu,#pagebtn{display:none}
+#theme .moon{display:none}
+:root[data-theme="dark"] #theme .sun{display:none}
+:root[data-theme="dark"] #theme .moon{display:block}
+
+/* ---------- sommaire gauche ---------- */
+#nav{position:fixed;top:var(--haut);bottom:0;left:0;width:var(--nav);overflow-y:auto;
+  background:var(--surface);border-right:1px solid var(--line);
+  padding:16px 0 0;z-index:50;overscroll-behavior:contain}
+/* Chaque groupe du sommaire se replie : son en-tete est un bouton, et il dit
+   ou l'on en est (« 2/3 »). Sans script, tout reste deplie. */
+.nav-groupe{border-top:1px solid var(--line)}
+.nav-groupe:first-child{border-top:0}
+.nav-tete{display:flex;align-items:center;gap:8px;width:100%;margin:0;padding:13px 16px 11px 20px;
+  border:0;background:none;cursor:pointer;text-align:left;
+  font:600 11px/1.3 var(--f-titre);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted)}
+.nav-tete:hover{color:var(--text);background:var(--surface-2)}
+.nav-tete .nav-nom{flex:1;min-width:0}
+.nav-etat{flex:none;font:600 11px/1 var(--f-mono);letter-spacing:0;color:var(--muted);
+  padding:3px 7px;border-radius:999px;background:var(--surface-2)}
+.nav-etat:empty{display:none}
+.nav-etat.plein{background:var(--ok-bg);color:var(--ok-ink)}
+.nav-fleche{flex:none;width:14px;height:14px;color:var(--faint);transition:transform .15s}
+.nav-tete[aria-expanded="true"] .nav-fleche{transform:rotate(90deg)}
+.nav-liste{padding-bottom:8px}
+.nav-liste[hidden]{display:none}
+.nav-ch{display:flex;gap:9px;align-items:baseline;padding:7px 20px;text-decoration:none;
+  color:var(--muted);border-left:2px solid transparent;cursor:pointer;font-size:14.5px}
+.nav-ch:hover{color:var(--text);background:var(--surface-2)}
+.nav-ch b{font:700 11.5px/1.5 var(--f-mono);color:var(--faint);flex:none;min-width:22px}
+/* « TP0 bis » est plus large que « TP3 » : une colonne fixe aligne les titres */
+.nav-ch.nav-tp b{min-width:52px}
+/* --breche sur --breche-bg faisait 4,19:1 ; --breche-ink y fait 8:1. La
+   bordure garde le bleu vif. */
+.nav-ch.actif{color:var(--breche-ink);background:var(--breche-bg);
+  border-left-color:var(--breche);font-weight:600}
+.nav-ch.actif b{color:var(--breche-ink)}
+/* « J'ai lu » : une coche, posee a la main par l'etudiant */
+.nav-ch .coche{margin-left:auto;align-self:center;color:var(--ok)}
+.nav-ch .coche .ico{width:15px;height:15px}
+.nav-ch:not(.lu) :is(.coche,.coche-texte){display:none}
+
+/* ---------- contenu ---------- */
+main{margin-left:var(--nav);margin-right:var(--rail);padding-top:var(--haut);
+  min-height:100vh;min-width:0}
+.chapitre{display:none;padding:26px max(22px,3.5vw) 90px;max-width:760px;
+  margin:0 auto;scroll-margin-top:var(--haut)}
+.chapitre.on{display:block}
+.fil{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:13px;
+  color:var(--faint);margin-bottom:14px}
+.fil .ico{width:14px;height:14px;color:var(--faint)}
+.fil a{color:var(--muted);text-decoration:none;padding:4px 0}
+.fil a:hover{color:var(--breche);text-decoration:underline}
+.fil span[aria-current]{color:var(--text);font-weight:500}
+h1{font-family:var(--f-affiche);font-weight:800;letter-spacing:-.028em;
+  font-size:clamp(27px,3.8vw,38px);line-height:1.14;margin:0 0 8px;text-wrap:balance}
+.sous-titre{color:var(--muted);font-size:17px;margin:0 0 10px;line-height:1.55}
+/* sans bandeau « Bloc » (parties R et E, annexes), le tableau collait au titre */
+.chapitre>h1+:is(p,.tableau,blockquote,ul,ol,figure,hr){margin-top:22px}
+.bandeau{display:inline-flex;align-items:center;gap:7px;font:600 12px/1 var(--f-titre);
+  letter-spacing:.03em;color:var(--breche-ink);background:var(--breche-bg);
+  border:1px solid var(--breche);border-radius:999px;padding:5px 11px;margin-bottom:22px}
+h2{font-family:var(--f-affiche);font-weight:700;letter-spacing:-.018em;
+  font-size:clamp(20px,2.4vw,25px);line-height:1.25;margin:2.3em 0 .55em;
+  padding-left:13px;border-left:3px solid var(--line-2);scroll-margin-top:78px;
+  text-wrap:balance;position:relative}
+h2[data-famille="mur"]{border-left-color:var(--mur)}
+h2[data-famille="breche"]{border-left-color:var(--breche)}
+h2[data-famille="rancon"]{border-left-color:var(--rancon)}
+h2[data-famille="retenir"]{border-left-color:var(--ok)}
+h2[data-famille="objection"],h2[data-famille="terrain"]{border-left-style:dashed}
+h3{font-family:var(--f-affiche);font-weight:700;font-size:clamp(16.5px,1.8vw,19px);
+  margin:1.8em 0 .45em;scroll-margin-top:78px;letter-spacing:-.01em}
+h4{font-family:var(--f-affiche);font-weight:700;font-size:15.5px;margin:1.5em 0 .3em}
+.lien-ancre{display:inline-flex;margin-left:8px;color:var(--line-2);
+  opacity:0;transition:opacity .12s;vertical-align:middle}
+h2:hover .lien-ancre,.lien-ancre:focus-visible{opacity:1}
+/* au toucher, un lien d'ancre ne sert a rien : l'adresse file:// d'un
+   etudiant ne se partage pas, et l'icone de 18 px ratait le doigt */
+@media (hover:none){.lien-ancre{display:none}}
+.lien-ancre:hover{color:var(--breche)}
+p{margin:0 0 1.1em}
+/* 33em a 17 px : 68 a 72 signes par ligne en moyenne (mesure sur les
+   chapitres 5, 9 et R4), contre 90 avant. 34em touchait 75. */
+.chapitre>:is(p,ul,ol,blockquote,h3,h4){max-width:33em}
+a{color:var(--lien);text-decoration-thickness:1px;text-underline-offset:2px}
+.renvoi{font-weight:500;text-decoration:none;border-bottom:1px dashed var(--breche);
+  padding-bottom:1px;white-space:nowrap}
+.renvoi:hover{background:var(--breche-bg);border-bottom-style:solid}
+ul,ol{margin:0 0 1.1em;padding-left:1.35em}
+li{margin-bottom:.4em}
+li::marker{color:var(--faint)}
+hr{border:0;border-top:1px solid var(--line);margin:2.6em 0}
+code{font-family:var(--f-mono);font-size:.86em;background:var(--surface-3);
+  padding:1.5px 5px;border-radius:5px;overflow-wrap:anywhere}
+p,li,td,th,.fil{overflow-wrap:break-word}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r);
+  padding:14px 16px;overflow-x:auto;margin:0 0 1.35em;line-height:1.55;
+  box-shadow:var(--ombre)}
+pre code{background:none;padding:0;font-size:13px}
+.tableau{overflow-x:auto;margin:0 0 1.45em;border:1px solid var(--line);
+  border-radius:var(--r);background:var(--surface);box-shadow:var(--ombre)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:9px 13px;text-align:left;border-bottom:1px solid var(--line);
+  vertical-align:top}
+th{background:var(--surface-2);font:600 11.5px/1.5 var(--f-titre);letter-spacing:.05em;
+  text-transform:uppercase;color:var(--muted);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--surface-2)}
+td:has(+ td:last-child){font-variant-numeric:tabular-nums}
+/* un nom de fonction coupe en trois ne se lit plus : la colonne s'elargit, et
+   le tableau defile si l'ecran est trop etroit */
+td:first-child code{white-space:nowrap}
+figure.schema{margin:0 0 1.6em;padding:16px 14px 12px;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--ombre)}
+figure.schema svg{display:block;width:100%;height:auto;max-width:100%}
+figure.schema figcaption{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);
+  font-size:13.2px;line-height:1.5;color:var(--muted)}
+/* captures verifiees du guide n8n, posees dans le chapitre R6 */
+.etape-guide{border-top:1px solid var(--line);padding:22px 0 4px}
+.etape-tete{display:flex;align-items:center;gap:12px;margin:0 0 6px}
+.etape-tete h3{margin:0;font-size:17px}
+.pastille{flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+  background:var(--mur);color:#fff;display:flex;align-items:center;
+  justify-content:center;font:700 15px/1 var(--f-corps)}
+.etape-texte{margin:0 0 14px}
+.capture{margin:0 0 6px;border:1px solid var(--line-2);border-radius:var(--r);
+  overflow:hidden;background:var(--surface-2);box-shadow:var(--ombre)}
+.capture img{display:block;width:100%;height:auto}
+.capture.telephone{max-width:340px;margin-left:auto;margin-right:auto}
+figure.ecran img{display:block;max-width:100%;height:auto;margin:0 auto;
+  border:1px solid var(--line-2);border-radius:6px}
+figure.ecran.etroite img{max-width:340px}
+tr.ligne-lien{cursor:pointer}
+tr.ligne-lien:hover{background:var(--breche-bg)}
+.lien-ligne{display:block;color:inherit;text-decoration:none}
+tr.ligne-lien:hover .renvoi{border-bottom-style:solid}
+.encart{margin:0 0 1.45em;padding:14px 17px;background:var(--surface-2);
+  border:1px solid var(--line);border-left:3px solid var(--line-2);
+  border-radius:0 var(--r) var(--r) 0}
+.encart p{margin:0 0 .6em}
+.encart p:last-child{margin:0}
+.encart-titre{display:block;font:700 10.5px/1 var(--f-titre);letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:7px}
+.encart.cle{border-left-color:var(--breche);background:var(--breche-bg);
+  border-color:var(--breche)}
+.encart.cle .encart-titre{color:var(--breche-ink)}
+.encart.cle p{font-size:17px;color:var(--breche-ink)}
+.encart.mot{border-left-color:var(--ok);background:var(--ok-bg);border-color:var(--ok)}
+.encart.mot .encart-titre{color:var(--ok-ink)}
+.encart.mot p{color:var(--ok-ink)}
+
+/* ---------- sur cette page ---------- */
+#rail{position:fixed;top:var(--haut);right:0;bottom:0;width:var(--rail);
+  overflow-y:auto;padding:26px 18px 60px;border-left:1px solid var(--line);
+  background:var(--ground);z-index:40;overscroll-behavior:contain}
+#rail h2{all:unset;display:flex;align-items:center;gap:7px;font:600 11px/1 var(--f-titre);
+  letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:11px}
+#rail .ico{width:14px;height:14px}
+#rail a{display:block;padding:5px 0 5px 11px;font-size:13.2px;line-height:1.45;
+  color:var(--muted);text-decoration:none;border-left:2px solid var(--line)}
+#rail a:hover{color:var(--text);border-left-color:var(--line-2)}
+#rail a.vu{color:var(--breche-ink);border-left-color:var(--breche);font-weight:500}
+#rail .rail-signaler{display:flex;align-items:center;gap:7px;margin-top:18px;
+  padding:12px 0 0;border-left:0;border-top:1px solid var(--line);font-size:12.8px}
+#rail .rail-signaler:hover{color:var(--breche-ink);text-decoration:underline}
+#rail .rail-signaler .ico{width:14px;height:14px}
+
+/* ---------- pied ---------- */
+.pied{display:flex;gap:11px;margin-top:52px;padding-top:24px;border-top:1px solid var(--line)}
+.pied a{flex:1;display:flex;align-items:center;gap:10px;text-decoration:none;
+  color:inherit;border:1px solid var(--line-2);border-radius:var(--r);
+  padding:12px 14px;background:var(--surface);box-shadow:var(--ombre)}
+.pied a:hover{border-color:var(--breche);box-shadow:var(--ombre-2)}
+.pied .ico{color:var(--faint)}
+.pied a:hover .ico{color:var(--breche)}
+.pied b{display:block;font:600 10.5px/1.4 var(--f-titre);letter-spacing:.08em;
+  text-transform:uppercase;color:var(--faint)}
+.pied span{font-size:14.5px;line-height:1.35}
+.pied .suiv{text-align:right;flex-direction:row-reverse}
+
+/* ---------- recherche ---------- */
+#resultats{position:fixed;top:var(--haut);left:var(--nav);right:0;bottom:0;
+  overflow-y:auto;background:var(--ground);z-index:55;display:none;
+  padding:24px max(22px,4vw)}
+#resultats.on{display:block}
+#resultats .compte{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+#resultats .plus{margin:6px 0 24px}
+.res:focus-visible{outline-offset:1px;border-color:var(--breche)}
+.res{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);
+  border-radius:var(--r);padding:12px 15px;margin-bottom:9px;background:var(--surface);
+  cursor:pointer;max-width:760px;box-shadow:var(--ombre)}
+.res:hover{border-color:var(--breche);box-shadow:var(--ombre-2)}
+.res b{display:block;font:600 10.5px/1.4 var(--f-titre);letter-spacing:.07em;
+  color:var(--faint);text-transform:uppercase}
+.res strong{display:block;margin:3px 0 5px;font-size:15.5px;color:var(--text)}
+.res p{margin:0;font-size:13.8px;color:var(--muted);line-height:1.55}
+mark{background:#FFF1A8;color:#3D2F00;padding:0 2px;border-radius:3px;font-weight:500}
+:root[data-theme="dark"] mark{background:#4D4318;color:#FFE98A}
+
+/* ---------- tablette et telephone ---------- */
+/* Sous 1180 px, « Sur cette page » devient un panneau a droite, ouvert par le
+   bouton liste de l'en-tete. Avant, il disparaissait : 34 ecrans de chapitre 5
+   au telephone sans aucun repere de section. */
+@media (max-width:1180px){
+  main{margin-right:0}
+  #pagebtn{display:inline-flex}
+  #rail{left:auto;width:min(320px,86vw);background:var(--surface);z-index:52;
+    transform:translateX(100%);visibility:hidden;
+    transition:transform .22s ease,visibility 0s linear .22s}
+  #rail.ouvert{transform:none;visibility:visible;transition:transform .22s ease;
+    box-shadow:0 0 50px rgba(16,24,40,.16)}
+  #voile{position:fixed;inset:var(--haut) 0 0 0;background:rgba(16,24,40,.32);
+    z-index:45;display:none}
+  #voile.on{display:block}
+}
+@media (max-width:880px){
+  #menu{display:inline-flex}
+  #marque em{display:none}
+  #raccourci{display:none}
+  /* Ferme, le tiroir est cache pour de bon : hors ecran par transform seul,
+     il restait dans l'ordre de tabulation (41 liens), et son ombre debordait
+     en bande grise sur le bord gauche de chaque page. */
+  #nav{transform:translateX(-100%);visibility:hidden;box-shadow:none;
+    transition:transform .22s ease,visibility 0s linear .22s}
+  #nav.ouvert{transform:none;visibility:visible;transition:transform .22s ease;
+    box-shadow:0 0 50px rgba(16,24,40,.16)}
+  main{margin-left:0}
+  #resultats{left:0}
+  body{font-size:16px}
+  .chapitre{padding:20px 18px 70px}
+  #q{padding-right:12px}
+  #imprimer{display:none}
+}
+@media (max-width:460px){
+  /* le sommaire du tiroir mene deja au debut ; on rend la place a la recherche */
+  #marque{display:none}
+  .pied{flex-direction:column}
+  .pied .suiv{flex-direction:row-reverse;text-align:left;justify-content:space-between}
+}
+
+/* ---------- ajouts du 25 septembre : lecture et accessibilite ---------- */
+@media (min-width:881px){body{font-size:17px}}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* lien d'evitement : visible au focus seulement */
+.saut-contenu{position:fixed;left:12px;top:-60px;z-index:80;padding:9px 14px;
+  border-radius:var(--r-sm);background:var(--text);color:var(--surface);
+  font-weight:600;font-size:14.5px;text-decoration:none}
+.saut-contenu:focus{top:10px}
+/* un titre recoit le focus au changement de chapitre ; ce n'est pas une commande */
+:is(h1,h2,h3,h4,figure)[tabindex="-1"]:focus{outline:none}
+/* tete de chapitre : surtitre, puis le titre seul */
+.surtitre{margin:0 0 7px;font:700 12.5px/1.3 var(--f-affiche);letter-spacing:.09em;
+  text-transform:uppercase;color:var(--breche-ink)}
+.fil-cours{font-size:15px;line-height:1.6;color:var(--muted);
+  border-left:2px solid var(--line-2);padding-left:12px}
+.reprise{display:inline-flex;align-items:center;gap:7px;margin:0 0 16px;
+  padding:6px 13px;min-height:32px;border:1px solid var(--line-2);border-radius:999px;
+  background:var(--surface);color:var(--text);font:500 13.5px/1.3 var(--f-corps);
+  cursor:pointer;box-shadow:var(--ombre);text-align:left}
+.reprise .ico{width:15px;height:15px;color:var(--breche)}
+.reprise:hover{border-color:var(--breche)}
+/* fin de chapitre : « J'ai lu » et le signalement d'erreur */
+.fin-chapitre{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:48px}
+.fin-chapitre+.pied{margin-top:22px}
+.bouton-lu{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:7px 14px;
+  border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);
+  color:var(--text);font:600 14px/1.2 var(--f-corps);cursor:pointer}
+.bouton-lu .ico{width:17px;height:17px;color:var(--faint)}
+.bouton-lu:hover{border-color:var(--ok)}
+.bouton-lu .fait,.bouton-lu[aria-pressed="true"] .a-faire{display:none}
+.bouton-lu[aria-pressed="true"] .fait{display:block;color:var(--ok)}
+.bouton-lu[aria-pressed="true"]{background:var(--ok-bg);border-color:var(--ok);color:var(--ok-ink)}
+.signaler{display:inline-flex;align-items:center;gap:7px;min-height:32px;font-size:14px;
+  color:var(--muted);text-decoration:none}
+.signaler .ico{width:15px;height:15px}
+.signaler:hover{color:var(--breche-ink);text-decoration:underline}
+/* ---------- se tester : les reponses repliees, le lexique masque ----------
+   Se poser la question avant de lire la reponse retient mieux que relire :
+   « Ce qu'on demande toujours » s'ouvre question par question, et un tableau
+   de vocabulaire cache ses definitions tant qu'on ne les demande pas. */
+.outils-test{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 14px;
+  max-width:33em;font-size:14px;line-height:1.45;color:var(--muted)}
+.outils-test .btn{margin-left:auto;font-weight:600;color:var(--text)}
+.outils-test .btn[aria-pressed="true"]{background:var(--breche-bg);
+  border-color:var(--breche);color:var(--breche-ink)}
+details.qr{max-width:33em;margin:0 0 10px;border:1px solid var(--line);
+  border-radius:var(--r);background:var(--surface);box-shadow:var(--ombre)}
+details.qr[open]{border-color:var(--line-2)}
+details.qr>summary{list-style:none;cursor:pointer;display:flex;gap:11px;
+  align-items:flex-start;padding:12px 14px;font-weight:600;border-radius:var(--r)}
+details.qr>summary::-webkit-details-marker{display:none}
+details.qr>summary::before{content:"";flex:none;width:7px;height:7px;margin:.5em 0 0 2px;
+  border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);
+  transform:rotate(-45deg);transition:transform .15s}
+details.qr[open]>summary::before{transform:rotate(45deg)}
+details.qr>summary:hover{background:var(--surface-2)}
+.qr-rep{padding:2px 14px 2px 34px}
+.qr-rep>:last-child{margin-bottom:.9em}
+.lexique.quiz tbody tr{cursor:pointer}
+.lexique.quiz tbody tr:not(.vu) td:not(:first-child){filter:blur(5px);user-select:none}
+.lexique.quiz tbody tr:not(.vu):hover td:first-child{color:var(--breche-ink)}
+
+/* ---------- le parcours, bloc par bloc, sur la page d'accueil ---------- */
+.parcours{margin:0 0 1.6em;max-width:44em}
+.parcours-acte{margin:22px 0 8px;font:600 11px/1.3 var(--f-titre);letter-spacing:.08em;
+  text-transform:uppercase;color:var(--faint)}
+.pp{display:grid;grid-template-columns:68px minmax(0,1fr);gap:3px 12px;padding:12px 14px;
+  margin-bottom:8px;border:1px solid var(--line);border-radius:var(--r);
+  background:var(--surface);box-shadow:var(--ombre)}
+.pp-bloc{grid-row:1/span 3;padding-top:3px;font:700 11.5px/1.5 var(--f-mono);color:var(--faint)}
+.pp-ligne{display:flex;align-items:baseline;gap:10px;min-width:0;font-size:15px;line-height:1.45}
+.pp-genre{flex:none;width:76px;font:600 10.5px/1.6 var(--f-titre);letter-spacing:.06em;
+  text-transform:uppercase;color:var(--faint)}
+.pp-ligne>a{font-weight:600;text-decoration:none;min-width:0}
+.pp-ligne>a:hover{text-decoration:underline}
+.pp-rev{font-size:13.8px;color:var(--muted)}
+.pp-rev a{font-weight:500}
+.pp .coche{margin-left:auto;align-self:center;color:var(--ok);display:none}
+.pp .coche .ico{width:15px;height:15px}
+.pp.lu .coche{display:block}
+.pp:not(.lu) .coche-texte{display:none}
+.pp-suite{font-size:14px;color:var(--muted);max-width:33em}
+@media (max-width:460px){
+  .pp{grid-template-columns:minmax(0,1fr)}
+  .pp-bloc{grid-row:auto}
+  .pp-genre{width:66px}
+}
+/* livre de l'enseignant : reconnaissable d'un coup d'oeil, meme projete */
+.livre-enseignant #haut{box-shadow:inset 0 3px 0 var(--rancon)}
+.marque-ens{display:inline-flex;align-items:center;margin-left:4px;padding:4px 9px;
+  border-radius:999px;background:var(--rancon-bg);color:var(--rancon-ink);
+  border:1px solid var(--rancon);font:600 11.5px/1.2 var(--f-corps);letter-spacing:.01em}
+@media (max-width:880px){.marque-ens{display:none}}
+
+/* ---------- impression ---------- */
+/* feuilles de TP, depuis qu'elles sont dans le livre */
+.etape{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;
+  border:1px solid var(--line);border-radius:8px;margin:14px 0 8px;
+  background:var(--surface);cursor:pointer;transition:border-color .15s}
+.etape:hover{border-color:var(--line-2)}
+.etape.faite{background:var(--ok-bg);border-color:var(--ok)}
+.etape input{margin:4px 0 0;width:18px;height:18px;accent-color:var(--ok);
+  flex:0 0 auto;cursor:pointer}
+.etape-texte{flex:1;min-width:0}
+.etape-texte>h2,.etape-texte>h3,.etape-texte>h4{margin:0}
+.compteur{margin-left:auto;flex:0 0 auto;font:600 11px/1 var(--f-mono);
+  color:var(--muted);padding:3px 7px;border-radius:999px;background:var(--surface-2)}
+.compteur:empty{display:none}
+.compteur.plein{background:var(--ok-bg);color:var(--ok-ink)}
+/* le bouton Copier des blocs de code */
+.enrobage-code{position:relative}
+.copier{position:absolute;top:8px;right:8px;font:600 12px/1 var(--f-corps);
+  padding:7px 10px;min-height:28px;border:1px solid var(--line-2);border-radius:6px;
+  background:var(--surface);color:var(--muted);cursor:pointer;opacity:0;
+  transition:opacity .15s}
+.enrobage-code:hover .copier,.copier:focus-visible{opacity:1}
+@media (hover:none){.copier{opacity:1}}
+.copier.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok-ink);opacity:1}
+/* le menu d'impression */
+#menu-imprimer{position:absolute;top:52px;right:12px;display:flex;flex-direction:column;
+  min-width:210px;max-width:290px;padding:6px;background:var(--surface);border:1px solid var(--line-2);
+  border-radius:10px;box-shadow:var(--ombre);z-index:60}
+#menu-imprimer[hidden]{display:none}
+.menu-note{margin:6px 4px 2px;padding:9px 8px 3px;border-top:1px solid var(--line);
+  font-size:12.5px;line-height:1.45;color:var(--muted)}
+#menu-imprimer button{all:unset;cursor:pointer;padding:9px 12px;border-radius:6px;
+  font:500 14px/1.2 var(--f-corps);color:var(--text)}
+#menu-imprimer button:hover,#menu-imprimer button:focus-visible{background:var(--surface-2)}
+@media print{body.imprime-courant .chapitre:not(.on){display:none!important}
+  .copier,.etape input,#menu-imprimer,.fin-chapitre,.reprise,.saut-contenu,
+  .outils-test{display:none!important}
+  details.qr{border:0;box-shadow:none}details.qr>summary{padding-left:0}
+  details.qr>summary::before{display:none}.qr-rep{padding-left:0}
+  .lexique.quiz tbody tr td{filter:none!important}
+  .pp{break-inside:avoid;box-shadow:none}
+  .etape{border:0;padding:0;background:none}}
+@media print{
+  #haut,#nav,#rail,#resultats,#voile,.pied,.lien-ancre,.bandeau{display:none!important}
+  main{margin:0;padding:0}
+  .chapitre{display:block!important;max-width:none;padding:0;break-after:page}
+  .chapitre>:is(p,ul,ol,blockquote,h3,h4){max-width:none}
+  .chapitre:last-child{break-after:auto}
+  body{font-size:10.5pt;background:#fff;color:#000}
+  h1{font-size:21pt}h2{font-size:13.5pt;break-after:avoid}h3{break-after:avoid}
+  pre,.tableau,.encart,.capture{break-inside:avoid}
+  a{color:#000;text-decoration:none}
+  .renvoi{border:0}
+}
+
+body{display:block}
+main{max-width:1180px;margin:0 auto;padding:0 20px}
+.ecran-ma{min-height:100vh;padding:36px 0 48px;scroll-snap-align:start;
+  border-bottom:1px solid var(--line,#DDE4EB)}
+html{scroll-snap-type:y proximity}
+.ecran-ma .fil{font:600 14px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.06em;
+  color:var(--muted);text-transform:uppercase}
+.ecran-ma h1{font-size:clamp(28px,3.2vw,44px);margin:6px 0 18px;line-height:1.15}
+.ecran-ma .corps{font-size:clamp(18px,1.6vw,24px);line-height:1.55}
+.ecran-ma .corps table{font-size:.85em}
+.ecran-ma .corps pre{font-size:.72em}
+.compteur{position:fixed;right:16px;bottom:12px;font:700 14px/1 ui-monospace,Consolas,monospace;
+  color:var(--muted);background:var(--surface);border:1px solid var(--line,#DDE4EB);
+  border-radius:999px;padding:7px 11px}
+.couverture h1{font-size:clamp(34px,4vw,56px)}
+.couverture ol{font-size:clamp(18px,1.6vw,24px)}
+@media (max-width:640px){main{padding:0 16px}.ecran-ma{min-height:auto}.compteur{display:none}}
+@media print{.compteur{display:none}.ecran-ma{min-height:auto;page-break-after:always}}
+
+.colophon{border-top:1px solid var(--line);margin:56px auto 0;
+  padding:32px max(24px,4vw) 58px;max-width:1040px}
+.colophon .mot-fin{border:0;margin:0 0 30px;padding:0}
+
+.mot-fin{border-top:1px solid var(--line);margin:46px 0 0;padding:26px 0 2px}
+.mot-fin-titre{display:block;font:700 10.5px/1 var(--f-titre);
+  letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+  margin:0 0 11px}
+.mot-fin p{margin:0;max-width:34em;color:var(--text);font-style:italic;
+  font-size:18.5px;line-height:1.55;text-wrap:balance}
+
+.colophon-qui{font-style:normal;display:block}
+.colophon-qui::before{content:"";display:block;width:30px;height:2px;
+  border-radius:2px;background:var(--mur);margin:0 0 15px}
+.colophon-nom{display:block;font:600 16px/1.4 var(--f-titre);
+  letter-spacing:-.006em;color:var(--text)}
+.colophon-contact{display:flex;flex-wrap:wrap;gap:0 9px;margin:4px 0 0;
+  font-size:14.5px;line-height:1.6;color:var(--muted)}
+.colophon-contact a{color:var(--muted);text-decoration:none;
+  border-bottom:1px solid var(--line-2);padding-bottom:1px}
+.colophon-contact a:hover{color:var(--text);border-color:currentColor}
+/* Le separateur appartient a l'etablissement, pas au lien : place dans le
+   <a>, il heritait de son soulignement et le point paraissait cliquable. */
+.colophon-lieu::after{content:"·";color:var(--line-2);margin-left:9px}
+.colophon-module{margin:16px 0 0;font:500 11.5px/1.4 var(--f-titre);
+  letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+
+/* En colonne etroite on empile, et on garde le flex : passer en `display:block`
+   supprimait le `gap`, et « FST Mohammedia » se collait a l'adresse. La
+   colonne alignee a gauche limite aussi le soulignement du lien a son texte. */
+@media (max-width:560px){
+  .colophon-contact{flex-direction:column;flex-wrap:nowrap;
+    align-items:flex-start;gap:3px}
+  .colophon-lieu::after{content:none}
+  .mot-fin p{font-size:17px}
+}
+@media print{
+  .colophon{break-inside:avoid;padding-bottom:14px}
+  .mot-fin{break-inside:avoid}
+  .colophon-contact a{border:0}
+}
+</style>
+</head>
+<body>
+<main><section class="ecran-ma couverture" id="debut"><div class="fil">MD-26 · bloc 0.5</div><h1>Les micro-ateliers</h1><ol><li>MA-04 · Comptez vos tokens</li><li>MA-05 · Dix fois à température 0</li><li>MA-06 · Le payload réel</li><li>MA-07 · La ligne qui exécute</li></ol><p class="aide">Flèche droite ou espace : l'écran suivant. Flèche gauche : le précédent.</p></section><section class="ecran-ma" id="ma-04"><div class="fil">MD-26 · bloc 0.5 · MA-04</div><h1>Comptez vos tokens</h1><div class="corps"><p>La même phrase en français, en anglais et en arabe : combien de tokens chacune coûte-t-elle ? Le compte vient de l'API : c'est celui qu'on vous facture.</p>
+<pre><code>python micro/ma04_tokens.py</code></pre>
+<p>Lancez-le depuis la racine de votre copie du dépôt. La ligne à changer, si vous voulez : une phrase de <code>PHRASES</code>, ou une quatrième, en darija. Quatre appels, chez votre fournisseur principal.</p>
+<p>Sortie, dans <code>observations/b05.md</code> : les trois nombres et le rapport du plus grand au plus petit.</p></div></section><section class="ecran-ma" id="ma-05"><div class="fil">MD-26 · bloc 0.5 · MA-05</div><h1>Dix fois à température 0</h1><div class="corps"><p>Le même appel, dix fois, à température 0. Combien de réponses distinctes ?</p>
+<pre><code>python micro/ma05_temperature.py</code></pre>
+<p>Dix appels par lancement. Pour comparer, la ligne à changer est <code>FOURNISSEUR = "cloudflare"</code>, ou le nom de votre secours dans <code>.env</code> : en binôme, l'un lance chez le principal, l'autre chez le secours.</p>
+<p>Sortie, dans <code>observations/b05.md</code> : un nombre entre 1 et 10, la date, le fournisseur et ce que vous en concluez pour vos futurs tests.</p></div></section><section class="ecran-ma" id="ma-06"><div class="fil">MD-26 · bloc 0.5 · MA-06</div><h1>Le payload réel</h1><div class="corps"><p>Une conversation de cinq tours avec SANAD. Combien de tokens partent au tour 1, et au tour 5 ?</p>
+<p>Avant de lancer, changez une ligne du script : <code>JOURNAL = Path("journal/ma06.jsonl")</code>. Chaque appel y écrit alors une ligne, dont le champ <code>envoye</code> est le corps de la requête, sans la clé.</p>
+<pre><code>python micro/ma06_payload.py</code></pre>
+<p>Cinq appels. Ouvrez la cinquième ligne du journal : qu'y trouvez-vous du tour 1 ?</p>
+<p>Sortie, dans <code>observations/b05.md</code> : les tokens envoyés au tour 1 et au tour 5, et le rapport.</p></div></section><section class="ecran-ma" id="ma-07"><div class="fil">MD-26 · bloc 0.5 · MA-07</div><h1>La ligne qui exécute</h1><div class="corps"><p>La trace d'un appel d'outil : la question d'un client, l'outil <code>lire_page</code> imposé, la page lue, puis la réponse du modèle. Chaque ligne de la trace porte un numéro.</p>
+<p>Entourez la ligne exacte où votre code a exécuté quelque chose.</p>
+<p>Sortie, dans <code>observations/b05.md</code> : un numéro de ligne et, en une phrase, ce que cela change pour la sécurité.</p></div></section>
+<footer class="colophon"><p class="colophon-module">MD-26 · Intelligence Artificielle Agentique</p></footer></main>
+<div class="compteur" id="compteur" aria-live="polite"></div>
+<script>
+(function(){
+  var e = [].slice.call(document.querySelectorAll('.ecran-ma')), c = document.getElementById('compteur');
+  function courant(){
+    var y = window.scrollY + 80, i = 0;
+    e.forEach(function(x, k){ if (x.offsetTop <= y) i = k; });
+    return i;
+  }
+  function maj(){ if (c) c.textContent = (courant() + 1) + ' / ' + e.length; }
+  function aller(k){ k = Math.max(0, Math.min(e.length - 1, k)); e[k].scrollIntoView({behavior:'smooth', block:'start'}); }
+  document.addEventListener('keydown', function(ev){
+    if (ev.target.closest && ev.target.closest('input,textarea')) return;
+    if (ev.key === 'ArrowRight' || ev.key === 'PageDown' || ev.key === ' ') { ev.preventDefault(); aller(courant() + 1); }
+    else if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') { ev.preventDefault(); aller(courant() - 1); }
+    else if (ev.key === 'Home') { ev.preventDefault(); aller(0); }
+  });
+  window.addEventListener('scroll', maj, {passive:true});
+  maj();
+})();
+</script>
+</body>
+</html>

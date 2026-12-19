@@ -46,7 +46,7 @@ QUESTIONS = [
 def systeme() -> str:
     doc = RACINE / "donnees" / "doc_sanad"
     pages = [(doc / f"page_{n:02d}.md").read_text(encoding="utf-8") for n in PAGES]
-    return ("Tu es SANAD, l'assistant du support de Kounach, un logiciel de caisse. "
+    return ("Tu es SANAD, l'assistant du support de Rayonel, un logiciel de caisse. "
             "Réponds en une phrase, à partir de la documentation ci-dessous, et d'elle seule.\n\n"
             "Documentation de référence :\n\n" + "\n\n".join(pages))
 

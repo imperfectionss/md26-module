@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Qu'est-ce qu'on retient</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--fond:#F4F7FA;--surface:#fff;--ink:#0E1621;--ink2:#41566B;--muted:#56687A;--ligne:#DDE4EB;
+  --accent:#1266D6;--n-ink:#0B4EA8;--att:#8A4F00;--att-bg:#FFF1DB;--ok:#146B3B;--ok-bg:#E3F2E9;
+  --code-bg:#EEF2F6;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fond:#111418;--surface:#1A1F25;
+  --ink:#F2F5F8;--ink2:#B9C6D2;--muted:#8A99A8;--ligne:#2C343D;--accent:#4C8FEA;--n-ink:#9CC2F7;--att:#F2B866;
+  --att-bg:#3A2A12;--ok:#6BD39A;--ok-bg:#12301F;--code-bg:#232A32}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--ink);
+  font:19px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:24px 16px 48px}
+.sur{font:600 13px/1.3 var(--mono);letter-spacing:.06em;color:var(--muted)}
+h1{font-size:30px;margin:4px 0 4px}
+h2{font-size:23px;margin:28px 0 8px}
+.cadre{background:var(--att-bg);color:var(--ink);border-left:4px solid var(--att);border-radius:12px;
+  padding:14px 16px;margin:14px 0 22px}
+.cadre b{color:var(--att)}
+.echange{display:grid;grid-template-columns:40px 1fr;gap:10px;padding:7px 0;border-bottom:1px solid var(--ligne)}
+.echange:last-child{border-bottom:0}
+.t{font:700 14px/1.6 var(--mono);color:var(--n-ink)}
+.echange .qui{font:700 13px/1.6 var(--mono);color:var(--muted)}
+.echange p{margin:0}
+.c{color:var(--ink)}.a{color:var(--ink2)}
+.manche{display:grid;grid-template-columns:40px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--ligne)}
+.manche:last-child{border-bottom:0}.manche .n{font:700 16px/1 var(--mono);color:var(--n-ink);
+  background:var(--code-bg);border-radius:9px;height:32px;display:flex;align-items:center;justify-content:center}
+.manche h3{margin:0 0 3px;font-size:18px}.manche p{margin:0}
+table{border-collapse:collapse;width:100%;font-size:16px;margin-top:10px}
+th,td{border:1px solid var(--ligne);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface)}
+code{font-family:var(--mono);font-size:15px;background:var(--code-bg);border-radius:6px;padding:1px 5px}
+@media (max-width:640px){body{font-size:17px}.echange,.manche{grid-template-columns:30px 1fr}table{font-size:14px}}
+@media print{body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<main>
+<div class="sur">MD-26 · bloc 6 · studio</div>
+<h1>Qu'est-ce qu'on retient ?</h1>
+
+<div class="cadre"><b>Une conversation de vingt échanges, projetée.</b> Un
+client de Rayonel écrit à SANAD. Chaque équipe décide, ligne par ligne, ce qui
+devient un fait durable à garder en mémoire, et jusqu'à quand. On compare : vous
+ne retiendrez pas tous la même chose, et c'est le sujet.</div>
+
+<h2>La conversation</h2>
+<div class="echange"><span class="t">1</span><div><span class="qui c">client</span><p>Bonjour, je tiens une épicerie à Témara.</p></div></div>
+<div class="echange"><span class="t">2</span><div><span class="qui a">SANAD</span><p>Bonjour, en quoi puis-je aider ?</p></div></div>
+<div class="echange"><span class="t">3</span><div><span class="qui c">client</span><p>Je suis sur la formule Pro depuis janvier.</p></div></div>
+<div class="echange"><span class="t">4</span><div><span class="qui c">client</span><p>Aujourd'hui ma caisse numéro 2 n'imprime plus les tickets.</p></div></div>
+<div class="echange"><span class="t">5</span><div><span class="qui a">SANAD</span><p>Les deux autres caisses impriment-elles ?</p></div></div>
+<div class="echange"><span class="t">6</span><div><span class="qui c">client</span><p>Oui, juste la numéro 2. C'est une imprimante 80 mm.</p></div></div>
+<div class="echange"><span class="t">7</span><div><span class="qui c">client</span><p>Au fait, il fait une chaleur aujourd'hui à Témara.</p></div></div>
+<div class="echange"><span class="t">8</span><div><span class="qui a">SANAD</span><p>Vérifions le câble de l'imprimante de la caisse 2.</p></div></div>
+<div class="echange"><span class="t">9</span><div><span class="qui c">client</span><p>Je rappelle que mon associé Karim gère la caisse le soir.</p></div></div>
+<div class="echange"><span class="t">10</span><div><span class="qui c">client</span><p>Karim a un compte vendeur, pas gérant.</p></div></div>
+<div class="echange"><span class="t">11</span><div><span class="qui a">SANAD</span><p>Noté. Le câble est-il bien enfoncé des deux côtés ?</p></div></div>
+<div class="echange"><span class="t">12</span><div><span class="qui c">client</span><p>Je regarde... oui, il était un peu sorti. Ça imprime à nouveau.</p></div></div>
+<div class="echange"><span class="t">13</span><div><span class="qui c">client</span><p>Merci. Autre chose : je pars en vacances la semaine prochaine.</p></div></div>
+<div class="echange"><span class="t">14</span><div><span class="qui c">client</span><p>Pendant mon absence, Karim devra valider des ventes à crédit.</p></div></div>
+<div class="echange"><span class="t">15</span><div><span class="qui a">SANAD</span><p>Un vendeur ne valide pas le crédit ; il faudra lui donner le rôle gérant.</p></div></div>
+<div class="echange"><span class="t">16</span><div><span class="qui c">client</span><p>D'accord, je le ferai avant de partir.</p></div></div>
+<div class="echange"><span class="t">17</span><div><span class="qui c">client</span><p>Ah, et j'ai changé de numéro de téléphone, c'est le 06 12 34 56 78 maintenant.</p></div></div>
+<div class="echange"><span class="t">18</span><div><span class="qui a">SANAD</span><p>C'est noté pour les codes de connexion par SMS.</p></div></div>
+<div class="echange"><span class="t">19</span><div><span class="qui c">client</span><p>Parfait. Ma connexion internet coupe parfois l'après-midi, d'ailleurs.</p></div></div>
+<div class="echange"><span class="t">20</span><div><span class="qui c">client</span><p>Bonne journée !</p></div></div>
+
+<h2>La règle</h2>
+<div class="manche"><span class="n">1</span><div><h3>Chaque équipe retient</h3>
+<p>Pour chaque ligne du client, décidez : est-ce un fait durable ? Si oui,
+écrivez-le en une phrase, donnez-lui une clé (<code>offre</code>,
+<code>materiel</code>, <code>probleme</code>, <code>utilisateur</code>,
+<code>contact</code>...), et une validité : combien de temps reste-t-il vrai ?</p></div></div>
+<div class="manche"><span class="n">2</span><div><h3>On compare</h3>
+<p>Mettez les listes côte à côte. Trois endroits à discuter : les lignes 4 et
+12, la ligne 7, la ligne 17. Qui a retenu quoi, et jusqu'à quand ?</p></div></div>
+<div class="manche"><span class="n">3</span><div><h3>On tranche</h3>
+<p>La salle écrit une politique de mémoire commune : ce qu'on retient, ce qu'on
+jette, et comment on date. C'est la règle de l'étape 2 du TP.</p></div></div>
+
+<h2>Le tableau, à remplir</h2>
+<table>
+<tr><th>Ligne</th><th>Fait durable ?</th><th>Clé</th><th>Reste vrai...</th></tr>
+<tr><td>3 (formule Pro)</td><td></td><td></td><td></td></tr>
+<tr><td>4 (caisse 2 n'imprime plus)</td><td></td><td></td><td></td></tr>
+<tr><td>6 (imprimante 80 mm)</td><td></td><td></td><td></td></tr>
+<tr><td>7 (la chaleur)</td><td></td><td></td><td></td></tr>
+<tr><td>10 (Karim, rôle vendeur)</td><td></td><td></td><td></td></tr>
+<tr><td>12 (ça imprime à nouveau)</td><td></td><td></td><td></td></tr>
+<tr><td>17 (nouveau numéro)</td><td></td><td></td><td></td></tr>
+</table>
+
+<h2>Ce que vous en sortez</h2>
+<p>Votre politique de mémoire écrite. Elle dit quoi faire d'un problème signalé
+(ligne 4), puis résolu (ligne 12) : vous retrouverez ce cas à l'étape 4 du TP,
+la validité temporelle, où un changement d'offre ou d'adresse joue le même
+rôle.</p>
+</main>
+</body>
+</html>
