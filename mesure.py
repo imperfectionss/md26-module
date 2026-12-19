@@ -90,7 +90,7 @@ Le format d'une tache, une par ligne dans un fichier .jsonl
     "sessions": ["message 1", "message 2"]   a la place de "question"
 
 La verification est volontairement grossiere au TP1 : presence de mots-cles et
-de la bonne source. Le bloc 10 la complete par un modele juge, et mesure le
+de la bonne source. Le chapitre 13 la complete par un modele juge, et mesure le
 taux d'accord entre les deux.
 """
 
@@ -183,7 +183,10 @@ def sous_suite(attendus: list[str], appeles: list[str]) -> bool:
 
 
 def verifier(sortie: dict, tache: dict) -> tuple[bool, str]:
-    """Rend (reussi, raison). La raison sert a l'analyse d'erreurs du bloc 10."""
+    """Rend (reussi, raison).
+
+    La raison sert a l'analyse d'erreurs du chapitre 13.
+    """
     brute = sortie.get("reponse") or ""
     reponse = normaliser(brute)
     attendu = tache.get("attendu", {})
@@ -315,7 +318,7 @@ class Resultat:
         """Part des taches reussies a TOUTES les executions. C'est pass^k.
 
         C'est le nombre que vit l'utilisateur, et l'ecart avec le precedent
-        est le sujet du bloc 10.
+        est le sujet du chapitre 13.
         """
         if not self.taches:
             return 0.0
@@ -673,7 +676,7 @@ def afficher(resultat: Resultat, nom_agent: str, nom_taches: str,
     if ecart > 0.15:
         print(f"  L'ecart entre les deux premiers taux est de "
               f"{ecart * 100:.0f} points.")
-        print("  C'est le sujet du bloc 10. Annoncez le second a un client.")
+        print("  C'est le sujet du chapitre 13. Annoncez le second a Kounach.")
         print()
 
     for avertissement in resultat.avertissements():
